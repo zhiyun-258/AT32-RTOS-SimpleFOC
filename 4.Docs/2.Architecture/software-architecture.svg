@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1184" viewBox="0 0 1600 1184">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="170%">
+    <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.12"/>
+  </filter>
+  <filter id="soft" x="-10%" y="-20%" width="120%" height="150%">
+    <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.10"/>
+  </filter>
+  <linearGradient id="isrbg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0B1E3A"/><stop offset="0.58" stop-color="#102C51"/><stop offset="1" stop-color="#143A69"/>
+  </linearGradient>
+  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#4C1D95"/><stop offset="1" stop-color="#6D28D9"/>
+  </linearGradient>
+  <marker id="arrCyan" viewBox="0 0 16 16" refX="13" refY="8" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L15 8 L1 15 Z" fill="#5CB7FF"/></marker>
+  <marker id="arrBlue" viewBox="0 0 16 16" refX="13" refY="8" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L15 8 L1 15 Z" fill="#60A5FA"/></marker>
+  <marker id="arrPurple" viewBox="0 0 16 16" refX="13" refY="8" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L15 8 L1 15 Z" fill="#7C3AED"/></marker>
+  <marker id="arrAmber" viewBox="0 0 16 16" refX="13" refY="8" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L15 8 L1 15 Z" fill="#D97706"/></marker>
+</defs>
+<rect width="1600" height="1184" fill="#F7F9FD"/>
+<rect x="0" y="0" width="1600" height="112" fill="#FFFFFF"/>
+<rect x="0" y="109" width="1600" height="3" fill="#E8EEF7"/>
+<rect x="56" y="31" width="5" height="60" rx="2.5" fill="#7C3AED"/>
+
+<text x="78" y="49" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#6D28D9" text-anchor="start" letter-spacing="2" opacity="1">SOFTWARE ARCHITECTURE  /  EXECUTION MODEL</text>
+<text x="78" y="89" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="34" font-weight="700" fill="#0F2747" text-anchor="start" letter-spacing="0" opacity="1">软件执行路径 · 中断域与 FreeRTOS 服务域</text>
+<text x="1518" y="50" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="16" font-weight="600" fill="#475569" text-anchor="end" letter-spacing="0.8" opacity="1">FreeRTOS V10.4.3   ·   TICK 1 kHz   ·   FOC 20 kHz</text>
+<text x="1518" y="82" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="17" font-weight="500" fill="#64748B" text-anchor="end" letter-spacing="0" opacity="1">硬实时控制留在中断，异步服务交给任务</text>
+<rect x="56" y="134" width="1488" height="478" rx="26" fill="url(#isrbg)" filter="url(#shadow)" opacity="1" />
+<rect x="86" y="158" width="254" height="31" rx="15.5" fill="#2563EB" stroke="#2563EB" stroke-width="1.2" opacity="1" />
+<text x="213.0" y="178.09" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6" opacity="1">01  HARDWARE IRQ DOMAIN</text>
+<text x="1518" y="180" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="16" font-weight="500" fill="#9CC6F5" text-anchor="end" letter-spacing="0" opacity="1">硬实时中断域  ·  不经过 RTOS 调度</text>
+<text x="86" y="232" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0.4" opacity="1">ADC1_CMP_IRQHandler</text>
+<text x="1518" y="231" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="18" font-weight="500" fill="#9CC6F5" text-anchor="end" letter-spacing="0" opacity="1">TMR1_CH4 触发  ·  20 kHz  ·  50 µs 节拍</text>
+<rect x="86" y="266" width="205" height="98" rx="16" fill="#1A3F72" stroke="#4778BE" stroke-width="1.4" opacity="1" />
+<text x="277" y="288" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="12.5" font-weight="700" fill="#6EA8EC" text-anchor="end" letter-spacing="0" opacity="0.85">01</text>
+<text x="106" y="313" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">ADC1 采样</text>
+<text x="106" y="338" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.4" font-weight="500" fill="#B8D4F4" text-anchor="start" letter-spacing="0" opacity="1">Ia / Ib → Ic</text>
+<line x1="296" y1="315.0" x2="314" y2="315.0" stroke="#5CB7FF" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrCyan)"/>
+<rect x="321" y="266" width="205" height="98" rx="16" fill="#1A3F72" stroke="#4778BE" stroke-width="1.4" opacity="1" />
+<text x="512" y="288" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="12.5" font-weight="700" fill="#6EA8EC" text-anchor="end" letter-spacing="0" opacity="0.85">02</text>
+<text x="341" y="313" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">坐标变换</text>
+<text x="341" y="338" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.4" font-weight="500" fill="#B8D4F4" text-anchor="start" letter-spacing="0" opacity="1">Clarke → Park</text>
+<line x1="531" y1="315.0" x2="549" y2="315.0" stroke="#5CB7FF" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrCyan)"/>
+<rect x="556" y="266" width="205" height="98" rx="16" fill="#1A3F72" stroke="#4778BE" stroke-width="1.4" opacity="1" />
+<text x="747" y="288" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="12.5" font-weight="700" fill="#6EA8EC" text-anchor="end" letter-spacing="0" opacity="0.85">03</text>
+<text x="576" y="313" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">电流环 PI</text>
+<text x="576" y="338" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.4" font-weight="500" fill="#B8D4F4" text-anchor="start" letter-spacing="0" opacity="1">Id / Iq · 抗饱和</text>
+<line x1="766" y1="315.0" x2="784" y2="315.0" stroke="#5CB7FF" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrCyan)"/>
+<rect x="791" y="266" width="210" height="98" rx="16" fill="#1A3F72" stroke="#4778BE" stroke-width="1.4" opacity="1" />
+<text x="987" y="288" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="12.5" font-weight="700" fill="#6EA8EC" text-anchor="end" letter-spacing="0" opacity="0.85">04</text>
+<text x="811" y="313" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">前馈与限幅</text>
+<text x="811" y="338" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.4" font-weight="500" fill="#B8D4F4" text-anchor="start" letter-spacing="0" opacity="1">dq 解耦 · 0.95 Vdc</text>
+<line x1="1006" y1="315.0" x2="1024" y2="315.0" stroke="#5CB7FF" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrCyan)"/>
+<rect x="1031" y="266" width="230" height="98" rx="16" fill="#1A3F72" stroke="#4778BE" stroke-width="1.4" opacity="1" />
+<text x="1247" y="288" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="12.5" font-weight="700" fill="#6EA8EC" text-anchor="end" letter-spacing="0" opacity="0.85">05</text>
+<text x="1051" y="313" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">逆 Park · SVPWM</text>
+<text x="1051" y="338" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.4" font-weight="500" fill="#B8D4F4" text-anchor="start" letter-spacing="0" opacity="1">T1 / T2 · 矢量合成</text>
+<line x1="1266" y1="315.0" x2="1284" y2="315.0" stroke="#5CB7FF" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrCyan)"/>
+<rect x="1291" y="266" width="225" height="98" rx="16" fill="#1A3F72" stroke="#4778BE" stroke-width="1.4" opacity="1" />
+<text x="1502" y="288" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="12.5" font-weight="700" fill="#6EA8EC" text-anchor="end" letter-spacing="0" opacity="0.85">06</text>
+<text x="1311" y="313" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">TMR1 更新</text>
+<text x="1311" y="338" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.4" font-weight="500" fill="#B8D4F4" text-anchor="start" letter-spacing="0" opacity="1">CCR1 / 2 / 3</text>
+<rect x="86" y="382" width="1432" height="43" rx="15" fill="#0B2546" stroke="#264D7F" stroke-width="1.2" opacity="1" />
+<text x="108" y="410" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="16" font-weight="700" fill="#FCD34D" text-anchor="start" letter-spacing="0" opacity="1">环路时基</text>
+<rect x="250" y="388" width="250" height="31" rx="15.5" fill="#3730A3" stroke="#605AC7" stroke-width="1.2" opacity="1" />
+<text x="375.0" y="408.77" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="600" fill="#E0E7FF" text-anchor="middle" letter-spacing="0" opacity="1">位置环  /200  →  100 Hz</text>
+<rect x="530" y="388" width="230" height="31" rx="15.5" fill="#1D4ED8" stroke="#4A7AE2" stroke-width="1.2" opacity="1" />
+<text x="645.0" y="408.77" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="600" fill="#FFFFFF" text-anchor="middle" letter-spacing="0" opacity="1">速度环  /20  →  1 kHz</text>
+<rect x="790" y="388" width="320" height="31" rx="15.5" fill="#0C4A6E" stroke="#2C81A9" stroke-width="1.2" opacity="1" />
+<text x="950.0" y="408.77" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="600" fill="#BAE6FD" text-anchor="middle" letter-spacing="0" opacity="1">电流环  每 tick  →  20 kHz</text>
+<text x="1134" y="410" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.2" font-weight="500" fill="#9CC6F5" text-anchor="start" letter-spacing="0" opacity="1">三环都在同一 ADC ISR 内分频执行</text>
+<line x1="86" y1="447" x2="1518" y2="447" stroke="#2B527E" stroke-width="1.3" stroke-linecap="round" opacity="0.9"/>
+<rect x="86" y="474" width="340" height="82" rx="16" fill="#173A6B" stroke="#4778BE" stroke-width="1.4" opacity="1" />
+<text x="106" y="510" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">TMR4_GLOBAL_IRQHandler</text>
+<text x="106" y="535" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15" font-weight="500" fill="#B8D4F4" text-anchor="start" letter-spacing="0" opacity="1">1 kHz 溢出中断</text>
+<line x1="430" y1="515.0" x2="457" y2="515.0" stroke="#5CB7FF" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrCyan)"/>
+<rect x="462" y="474" width="265" height="82" rx="16" fill="#173A6B" stroke="#4778BE" stroke-width="1.4" opacity="1" />
+<text x="482" y="510" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">ServoPLL</text>
+<text x="482" y="535" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15" font-weight="500" fill="#B8D4F4" text-anchor="start" letter-spacing="0" opacity="1">θm 输入 · ωₙ 80 Hz · ζ 0.707</text>
+<line x1="731" y1="515.0" x2="758" y2="515.0" stroke="#5CB7FF" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrCyan)"/>
+<rect x="761" y="474" width="282" height="82" rx="16" fill="#173A6B" stroke="#4778BE" stroke-width="1.4" opacity="1" />
+<text x="781" y="510" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">current_velocity</text>
+<text x="781" y="535" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15" font-weight="500" fill="#B8D4F4" text-anchor="start" letter-spacing="0" opacity="1">机械角速度 · rad/s</text>
+<line x1="1047" y1="515.0" x2="1074" y2="515.0" stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrAmber)"/>
+<rect x="1090" y="474" width="425" height="82" rx="16" fill="#3B2A12" stroke="#B45309" stroke-width="1.4" opacity="1" />
+<text x="1112" y="509" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="20" font-weight="700" fill="#FCD34D" text-anchor="start" letter-spacing="0" opacity="1">↑  反馈到 FOC 速度环</text>
+<text x="1112" y="534" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15" font-weight="500" fill="#FDE7B0" text-anchor="start" letter-spacing="0" opacity="1">1 kHz 速度 PI 使用 current_velocity</text>
+<rect x="56" y="650" width="1488" height="470" rx="26" fill="#F6F2FF" stroke="#D9CBF7" stroke-width="1.5" opacity="1" />
+<rect x="86" y="676" width="236" height="31" rx="15.5" fill="#6D28D9" stroke="#6D28D9" stroke-width="1.2" opacity="1" />
+<text x="204.0" y="696.09" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.4" opacity="1">02  FREERTOS SERVICE DOMAIN</text>
+<text x="1518" y="697" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="16" font-weight="500" fill="#6D5B92" text-anchor="end" letter-spacing="0" opacity="1">tick = 1 kHz  ·  queues / notifications / software timers</text>
+<text x="86" y="745" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="27" font-weight="700" fill="#23124B" text-anchor="start" letter-spacing="0" opacity="1">FreeRTOS 服务域 · 异步通信、遥测与监控</text>
+<rect x="86" y="774" width="215" height="86" rx="16" fill="#F2EEFF" stroke="#C9BCEF" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="87" y="790" width="5" height="54" rx="2.5" fill="#8B5CF6" opacity="1" />
+<text x="106" y="809" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="18.6" font-weight="700" fill="#2E1065" text-anchor="start" letter-spacing="0" opacity="1">USART1 RX DMA</text>
+<text x="106" y="833" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#65528A" text-anchor="start" letter-spacing="0" opacity="1">空闲中断 · DMA 收帧</text>
+<rect x="366" y="774" width="226" height="86" rx="16" fill="#FFFFFF" stroke="#D9CDF7" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="367" y="790" width="5" height="54" rx="2.5" fill="#7C3AED" opacity="1" />
+<text x="386" y="809" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="19.2" font-weight="700" fill="#21164A" text-anchor="start" letter-spacing="0" opacity="1">usart1_rx_task</text>
+<text x="386" y="833" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#62527F" text-anchor="start" letter-spacing="0" opacity="1">AA 55 协议解析</text>
+<rect x="657" y="774" width="186" height="86" rx="16" fill="#FFF9E8" stroke="#FCD34D" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="658" y="790" width="5" height="54" rx="2.5" fill="#D97706" opacity="1" />
+<text x="677" y="809" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="18.4" font-weight="700" fill="#713F12" text-anchor="start" letter-spacing="0" opacity="1">motor 命令队列</text>
+<text x="677" y="833" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#946117" text-anchor="start" letter-spacing="0" opacity="1">motor_cmd_msg_t</text>
+<rect x="908" y="774" width="300" height="86" rx="16" fill="url(#purple)" stroke="#6D28D9" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<text x="928" y="809" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="19.2" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0" opacity="1">Motor_control_task</text>
+<text x="928" y="833" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#DDD6FE" text-anchor="start" letter-spacing="0" opacity="1">模式切换 · 目标给定 · 参数辨识</text>
+<rect x="1288" y="774" width="230" height="86" rx="16" fill="#FFF4E8" stroke="#FDBA74" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="1289" y="790" width="5" height="54" rx="2.5" fill="#EA580C" opacity="1" />
+<text x="1308" y="809" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="19.5" font-weight="700" fill="#9A3412" text-anchor="start" letter-spacing="0" opacity="1">共享控制量</text>
+<text x="1308" y="833" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#A85A28" text-anchor="start" letter-spacing="0" opacity="1">mode · target_* → FOC</text>
+<line x1="303" y1="817.0" x2="360" y2="817.0" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrPurple)"/>
+<line x1="594" y1="817.0" x2="651" y2="817.0" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrPurple)"/>
+<line x1="845" y1="817.0" x2="902" y2="817.0" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrPurple)"/>
+<line x1="1210" y1="817.0" x2="1282" y2="817.0" stroke="#D97706" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrAmber)"/>
+<rect x="86" y="880" width="205" height="86" rx="16" fill="#FFF4E8" stroke="#FDBA74" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="87" y="896" width="5" height="54" rx="2.5" fill="#EA580C" opacity="1" />
+<text x="106" y="915" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="19.6" font-weight="700" fill="#9A3412" text-anchor="start" letter-spacing="0" opacity="1">Task Notify</text>
+<text x="106" y="939" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#A85A28" text-anchor="start" letter-spacing="0" opacity="1">ADC ISR 每 20 次</text>
+<rect x="324" y="880" width="228" height="86" rx="16" fill="#FFFFFF" stroke="#D9CDF7" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="325" y="896" width="5" height="54" rx="2.5" fill="#7C3AED" opacity="1" />
+<text x="344" y="915" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="18.8" font-weight="700" fill="#21164A" text-anchor="start" letter-spacing="0" opacity="1">Motor_vofa_task</text>
+<text x="344" y="939" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#62527F" text-anchor="start" letter-spacing="0" opacity="1">等待通知 → 组帧</text>
+<rect x="586" y="880" width="168" height="86" rx="16" fill="#FFF9E8" stroke="#FCD34D" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="587" y="896" width="5" height="54" rx="2.5" fill="#D97706" opacity="1" />
+<text x="606" y="915" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="18.2" font-weight="700" fill="#713F12" text-anchor="start" letter-spacing="0" opacity="1">TX 字节队列</text>
+<text x="606" y="939" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#946117" text-anchor="start" letter-spacing="0" opacity="1">FreeRTOS queue</text>
+<rect x="788" y="880" width="220" height="86" rx="16" fill="#FFFFFF" stroke="#D9CDF7" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="789" y="896" width="5" height="54" rx="2.5" fill="#7C3AED" opacity="1" />
+<text x="808" y="915" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="19.0" font-weight="700" fill="#21164A" text-anchor="start" letter-spacing="0" opacity="1">usart1_tx_task</text>
+<text x="808" y="939" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#62527F" text-anchor="start" letter-spacing="0" opacity="1">出队 → 启动 DMA</text>
+<rect x="1042" y="880" width="232" height="86" rx="16" fill="#F2EEFF" stroke="#C9BCEF" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="1043" y="896" width="5" height="54" rx="2.5" fill="#8B5CF6" opacity="1" />
+<text x="1062" y="915" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="18.6" font-weight="700" fill="#2E1065" text-anchor="start" letter-spacing="0" opacity="1">USART1 TX DMA</text>
+<text x="1062" y="939" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#65528A" text-anchor="start" letter-spacing="0" opacity="1">JustFloat · 2 Mbaud</text>
+<rect x="1308" y="880" width="208" height="86" rx="16" fill="#EEE8FF" stroke="#BBA9EE" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="1309" y="896" width="5" height="54" rx="2.5" fill="#8B5CF6" opacity="1" />
+<text x="1328" y="915" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="18.4" font-weight="700" fill="#2E1065" text-anchor="start" letter-spacing="0" opacity="1">VOFA+ / USB-TTL</text>
+<text x="1328" y="939" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="14.8" font-weight="500" fill="#65528A" text-anchor="start" letter-spacing="0" opacity="1">Iq · 速度 · 位置波形</text>
+<line x1="293" y1="923.0" x2="318" y2="923.0" stroke="#D97706" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrAmber)"/>
+<line x1="554" y1="923.0" x2="580" y2="923.0" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrPurple)"/>
+<line x1="756" y1="923.0" x2="782" y2="923.0" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrPurple)"/>
+<line x1="1010" y1="923.0" x2="1036" y2="923.0" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrPurple)"/>
+<line x1="1276" y1="923.0" x2="1302" y2="923.0" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" opacity="1" marker-end="url(#arrPurple)"/>
+<rect x="86" y="986" width="648" height="90" rx="18" fill="#FFFFFF" stroke="#D9CDF7" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="87" y="1004" width="5" height="54" rx="2.5" fill="#10B981" opacity="1" />
+<text x="110" y="1013" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F766E" text-anchor="start" letter-spacing="1.2" opacity="1">SUPERVISION</text>
+<text x="110" y="1039" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="21" font-weight="700" fill="#0F172A" text-anchor="start" letter-spacing="0" opacity="1">Watchdog_Task</text>
+<text x="110" y="1062" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.2" font-weight="500" fill="#475569" text-anchor="start" letter-spacing="0" opacity="1">每 100 ms → wdt_counter_reload() → IWDT</text>
+<rect x="586" y="998" width="120" height="29" rx="14.5" fill="#D1FAE5" stroke="#D1FAE5" stroke-width="1.2" opacity="1" />
+<text x="646.0" y="1017.328" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="14.2" font-weight="700" fill="#047857" text-anchor="middle" letter-spacing="0" opacity="1">100 ms</text>
+<rect x="758" y="986" width="760" height="90" rx="18" fill="#FFFFFF" stroke="#D9CDF7" stroke-width="1.35" filter="url(#shadow)" opacity="1" />
+<rect x="759" y="1004" width="5" height="54" rx="2.5" fill="#3B82F6" opacity="1" />
+<text x="782" y="1013" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="start" letter-spacing="1.2" opacity="1">SOFTWARE TIMER  /  HMI</text>
+<text x="782" y="1039" font-family="'Cascadia Code','JetBrains Mono',Consolas,'Microsoft YaHei',monospace" font-size="21" font-weight="700" fill="#0F172A" text-anchor="start" letter-spacing="0" opacity="1">KeyScan · 10 ms</text>
+<text x="782" y="1062" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.2" font-weight="500" fill="#475569" text-anchor="start" letter-spacing="0" opacity="1">按键扫描 → key_event_queue → PA7 LED / 用户任务</text>
+<rect x="1320" y="998" width="172" height="29" rx="14.5" fill="#DBEAFE" stroke="#DBEAFE" stroke-width="1.2" opacity="1" />
+<text x="1406.0" y="1016.988" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="13.2" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0" opacity="1">非阻塞 / 软件定时器</text>
+<line x1="56" y1="1140" x2="1544" y2="1140" stroke="#DCE5F2" stroke-width="1.5" stroke-linecap="round" opacity="1"/>
+<circle cx="70" cy="1166" r="5" fill="#0B1E3A"/>
+<text x="83" y="1172" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="500" fill="#475569" text-anchor="start" letter-spacing="0" opacity="1">ISR · 硬实时</text>
+<circle cx="244" cy="1166" r="5" fill="#7C3AED"/>
+<text x="257" y="1172" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="500" fill="#475569" text-anchor="start" letter-spacing="0" opacity="1">RTOS · 异步服务</text>
+<circle cx="440" cy="1166" r="5" fill="#D97706"/>
+<text x="453" y="1172" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="500" fill="#475569" text-anchor="start" letter-spacing="0" opacity="1">跨域交互</text>
+<text x="1544" y="1172" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="end" letter-spacing="0" opacity="1">AT32-RTOS-SimpleFOC  /  Software Execution Architecture</text>
+</svg>

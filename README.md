@@ -1,6 +1,6 @@
 # AT32-RTOS-SimpleFOC
 
-**AT32F426CBT7 · FreeRTOS · 自研有感 FOC｜三相 PMSM / BLDC 单轴低压驱动评估套件**
+**AT32F426CBT7 · FreeRTOS · 自研有感 FOC｜三相 PMSM / BLDC 单轴低压关节伺服驱动板**
 
 ![MCU](https://img.shields.io/badge/MCU-AT32F426CBT7-1D448F?style=flat-square)
 ![RTOS](https://img.shields.io/badge/RTOS-FreeRTOS%2010.4.3-16A34A?style=flat-square)
@@ -38,49 +38,21 @@
 
 ### 2.1 硬件框图
 
-```text
-                         XT30 2+2（+12V / GND / CAN）
-                                       │
-                       AO4485 防反接 + BZT52C12 钳位
-                                       │
-             ┌─────────────────────────┼──────────────────────────┐
-             ▼                         ▼                          ▼
-     6×22µF/35V 母线滤波      TPS54302 → 5V → XC6210 → 3.3V      TJA1050 → CAN_H/L
-             │                                                   + R17 120Ω
-             ▼
-     DRV8313PWPR 三相半桥集成驱动 ◄── TMR1_CH1/2/3（PA8/PA9/PA10）
-             │
-             ├── OUT1 / U ──[R15 0.01Ω]── U_SENSE ── INA240A2 → ADC1_IN1
-             ├── OUT2 / V ──[R16 0.01Ω]── V_SENSE ── INA240A2 → ADC1_IN2
-             └── OUT3 / W ───────────────────────────────────────► 4310 PMSM / BLDC
+<p align="center">
+  <img src="4.Docs/2.Architecture/hardware-architecture.svg" alt="AT32F426CBT7 单轴关节伺服驱动板硬件架构图：功率树、控制核心、DRV8313 功率级、双相电流与 MT6701 SSI 位置反馈" width="100%">
+</p>
 
-     MT6701 SSI：CSN→PA15　CLK→PB3　DO→PB4（SPI1，只读，24-bit + CRC6）
-     AT32F426CBT7：USART1（PB6/PB7）｜CAN1（PA11/PA12）｜SWD（PA13/PA14）
-```
+<p align="center"><sub>图 2-1　硬件架构：+12 V 功率树 → DRV8313 三相功率级 → 4310 电机；U/V 双相在线采样与 MT6701 SSI 位置反馈回到 AT32。矢量原图：<a href="4.Docs/2.Architecture/hardware-architecture.svg">SVG</a>　/　<a href="4.Docs/2.Architecture/hardware-architecture.png">PNG</a></sub></p>
 
 > 上图为硬件网络与信号流；当前固件读取的 ADC 通道与 INA240 换算系数有一个需要冻结的软硬件对账项，见 [§8 Roadmap](#8-roadmap-与工程化待办)。
 
 ### 2.2 软件执行路径
 
-```text
-Hardware IRQ: ADC1_CMP_IRQHandler（TMR1_CH4 触发，20 kHz）
-  ├─ ADC1 注入序列：两相采样 → 零偏校准 → ia / ib → ic = −(ia + ib)
-  ├─ 5 点滑动平均滤波
-  ├─ MT6701 → 机械角 → 电角度 θe = p·θm（p = 7）
-  ├─ 速度环 /20 → 1 kHz　｜　位置环 /200 → 100 Hz
-  ├─ Clarke → Park → Id / Iq PID → dq 前馈解耦 + 电压矢量限幅
-  └─ 逆 Park → SVPWM → TMR1 CCR1/2/3
+<p align="center">
+  <img src="4.Docs/2.Architecture/software-architecture.svg" alt="AT32-RTOS-SimpleFOC 软件执行路径架构图：ADC 中断内 FOC 电流环、外环分频与 ServoPLL；FreeRTOS 命令、遥测、守护任务和跨域数据流" width="100%">
+</p>
 
-Hardware IRQ: TMR4_GLOBAL_IRQHandler（1 kHz）
-  └─ motor_get_speed() → ServoPLL 更新 current_velocity
-
-FreeRTOS（配置 tick = 1 kHz）
-  ├─ usart1_rx_task / usart1_tx_task：DMA 收帧/发送 → 命令解析或遥测入队
-  ├─ Motor_control_task：阻塞收队列 → 模式切换 / 给定值 / 参数辨识
-  ├─ Motor_vofa_task：ADC ISR 每 20 次通知 → UART DMA 上传波形
-  ├─ Watchdog_Task：每 100 ms 喂独立看门狗
-  └─ 软件定时器：10 ms 按键扫描 → 按键队列 → LED/任务
-```
+<p align="center"><sub>图 2-2　软件执行模型：深色区域为硬件中断域，浅色区域为 FreeRTOS 服务域；橙色表示跨域共享量或任务通知。矢量原图：<a href="4.Docs/2.Architecture/software-architecture.svg">SVG</a>　/　<a href="4.Docs/2.Architecture/software-architecture.png">PNG</a></sub></p>
 
 **分层取舍：** 高频、强周期的 FOC 计算留在 ADC 中断，不让 RTOS 调度延迟进入电流环；较慢的串口解析、波形上传、按键与看门狗交给任务。相比“把 FOC 放进一个高优先级任务”，这种划分更直接地保证 50 µs 控制节拍；代价是 ISR 较重，需通过 PA4 脉冲与任务统计持续量测。
 
@@ -138,6 +110,7 @@ FreeRTOS（配置 tick = 1 kHz）
 | [BOM_Board1_PCB1_2026-12-30.xlsx](1.Hardware/AT32-RTOS-SimpleFOC-Lite/BOM_Board1_PCB1_2026-12-30.xlsx) | 50 项物料，含位号、封装、型号、制造商、LCSC 料号 |
 | [PickAndPlace_PCB1_2026_12_30.xlsx](1.Hardware/AT32-RTOS-SimpleFOC-Lite/PickAndPlace_PCB1_2026_12_30.xlsx) | 贴片坐标、层、旋转角、封装 |
 | [4.Docs/1.Images](4.Docs/1.Images) | PCB 渲染、原理图总览、WorkBench 配置、样机和测试照片 |
+| [4.Docs/2.Architecture](4.Docs/2.Architecture) | 硬件架构图、软件执行路径图；同时提供 SVG 矢量图与 2× PNG |
 
 - Gerber 内层文件 `Gerber_InnerLayer1.G1` / `Gerber_InnerLayer2.G2` 可确认四层结构；`FlyingProbeTesting.json` 可用于飞针测试。
 - 嘉立创 EDA 源工程 `.epro` 已随仓库提供，可用于改板、重铺铜和重新导出生产文件；其他仍待补充的工程文件为可检索的原理图 PDF、板框尺寸/孔位/叠层说明、接线图与 DRC/DFM 报告。
@@ -239,7 +212,9 @@ AT32-RTOS-SimpleFOC/
 │   ├── sugan/                                    # 第三方 FOC 参考库（未编译）
 │   ├── AT32F426CBT7_WorkBench.ATWP               # AT32 WorkBench 工程配置
 │   └── README.md / README.en.md                  # 固件说明（英文版部分数据早于当前源码）
-├── 4.Docs/1.Images/                              # PCB、原理图、WorkBench、样机照片
+├── 4.Docs/
+│   ├── 1.Images/                                 # PCB、原理图、WorkBench、样机照片
+│   └── 2.Architecture/                           # 硬件/软件架构图（SVG + PNG）
 ├── README.md
 └── .gitignore
 ```
