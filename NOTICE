@@ -1,0 +1,15 @@
+AT32-RTOS-SimpleFOC
+Copyright 2026 zhiyun-258
+
+Licensing scope
+---------------
+* Original firmware and tools: Apache License 2.0 (see LICENSE).
+* Original hardware design files: CERN Open Hardware Licence Version 2 -
+  Strongly Reciprocal, CERN-OHL-S-2.0 (see 1.Hardware/LICENSE).
+* Original documentation and architecture diagrams: Creative Commons
+  Attribution 4.0 International, CC-BY-4.0 (see 4.Docs/LICENSE).
+* Third-party components remain under their own licenses. See
+  third_party/NOTICE.md and the copyright headers in the corresponding files.
+
+The licenses above apply only to material owned by the project author. They do
+not override any vendor, library or third-party license.

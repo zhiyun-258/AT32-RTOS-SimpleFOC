@@ -19,7 +19,7 @@
 >
 > 已产出可制造的 Gerber / BOM / 贴片坐标与实物样机；固件已跑通 PWM、ADC、串口遥测和 FOC 控制链路。**新增 SPI1/MT6701 SSI 编码器驱动已编译通过、待上电实机验证。** 量化波形、保护状态机与 CAN 应用层按文末 Roadmap 推进。
 
-> **命名说明：**仓库名沿用 `AT32-RTOS-SimpleFOC`。当前 Keil 工程**没有链接上游 SimpleFOC 库**；FOC 核心位于 `Motor/`，是对 Clarke/Park、SVPWM、PID 与参数辨识的工程内实现。`sugan/` 是未参与当前构建的第三方 FOC 参考库，来源与许可证需单独确认。
+> **命名说明：**仓库名沿用 `AT32-RTOS-SimpleFOC`。当前 Keil 工程**没有链接上游 SimpleFOC 库**；FOC 核心位于 `Motor/`，是对 Clarke/Park、SVPWM、PID 与参数辨识的工程内实现。`sugan/` 是未参与当前构建的第三方 FOC 参考库，版权与许可信息见 [third_party/NOTICE.md](third_party/NOTICE.md)。
 
 ---
 
@@ -193,6 +193,7 @@
 ```text
 AT32-RTOS-SimpleFOC/
 ├── 1.Hardware/
+│   ├── LICENSE                                   # CERN-OHL-S-2.0：原创硬件设计
 │   └── AT32-RTOS-SimpleFOC-Lite/
 │       ├── ProPrj_4310无刷电机驱动板_2026-12-30.epro # 嘉立创 EDA 源工程
 │       ├── Gerber_PCB1_2026-12-30.zip            # 四层 Gerber + 钻孔/飞针文件
@@ -213,14 +214,18 @@ AT32-RTOS-SimpleFOC/
 │   ├── AT32F426CBT7_WorkBench.ATWP               # AT32 WorkBench 工程配置
 │   └── README.md / README.en.md                  # 固件说明（英文版部分数据早于当前源码）
 ├── 4.Docs/
+│   ├── LICENSE                                   # CC-BY-4.0：原创文档与架构图
 │   ├── 1.Images/                                 # PCB、原理图、WorkBench、样机照片
 │   └── 2.Architecture/                           # 硬件/软件架构图（SVG + PNG）
+├── third_party/NOTICE.md                         # 第三方版权与许可说明
+├── LICENSE                                       # Apache-2.0：原创固件与工具
+├── NOTICE                                        # 项目版权与许可范围
 ├── README.md
 └── .gitignore
 ```
 
 - 硬件源工程已纳入 `1.Hardware`，固件与文档统一从根仓库获取；`README.en.md` 仍待同步到最新 SPI/参数。
-- 顶层仓库尚无 `LICENSE`；在许可证明确前不要假定已授予复制、修改或商用许可。
+- 许可已分层明确：原创固件/工具采用 Apache-2.0，硬件设计采用 CERN-OHL-S-2.0，文档与架构图采用 CC-BY-4.0；详见 [§10 许可证与第三方](#10-许可证与第三方)。
 - 工程命名中的 `2.` 与 `4.` 是现有目录结构，`3.` 未使用；如后续整理目录，请同步本 README 和固件工程引用。
 
 ---
@@ -320,7 +325,7 @@ ser.write(frame(0x30, struct.pack("<f", 5.0)))          # 5 rad/s ≈ 47.7 rpm
 - [ ] **冻结电流采样通道和增益。** 原理图标注 `U_SENSE → ADC1_IN1`、`V_SENSE → ADC1_IN2`；当前 `my_adc.c` 注入序列读取 `ADC_CHANNEL_0/1`。同时 BOM 的 `INA240A2` 标称增益为 **50 V/V**，代码公式目前按 **25 V/V** 计算。请以最新 PCB 网络表为准，用已知直流/交流电流或采样电阻压降标定后统一代码、原理图和文档；在此之前不要把电流读数当作计量级结果。
 - [ ] **把母线电压采样接入控制。** 已设计 `R18/R19 = 100 kΩ/10 kΩ` 分压到 `ADC1_IN3`；当前 `Vdc=12` 是常量。接入 ADC 后实现量程换算、滤波、欠压/过压检测，并把允许输入范围写入硬件规格。
 - [ ] **完善保护与恢复。** 用上 `Motor_State_t` 的状态/故障框架，接入软件过流、母线异常、驱动故障等判据，明确 PWM 安全关断、故障锁存与手动复位；如要板级过温保护，下一版硬件补 NTC 采样。
-- [ ] **整理发布工程。** 固件与嘉立创 EDA `.epro` 已纳入主仓库；仍需补 `LICENSE`、原理图 PDF、板径/叠层/线宽/铜厚/接口定义，确保从干净 clone 到编译烧录可复现。
+- [ ] **整理发布工程。** 固件、许可证与嘉立创 EDA `.epro` 已纳入主仓库；仍需补原理图 PDF、板径/叠层/线宽/铜厚/接口定义，确保从干净 clone 到编译烧录可复现。
 
 ### P1 · 量化验证与产品级完善
 
@@ -352,10 +357,18 @@ ser.write(frame(0x30, struct.pack("<f", 5.0)))          # 5 rad/s ≈ 47.7 rpm
 
 ## 10. 许可证与第三方
 
-- **根仓库许可证：`【待补充】`。** 当前没有 `LICENSE` 文件，公开复用前请补充并核对所有第三方条款。
-- **AT32 外设库 / CMSIS / FreeRTOS：** 遵循各自原始版权与许可；FreeRTOS Kernel V10.4.3 为 MIT，分发时保留版权声明。
-- **SguanFOC 参考库：** `sugan/` 为第三方参考算法集合，**未参与 Keil 当前构建**；其许可证与来源需补充记录（`third_party/` 或 NOTICE 尚未建立）。
-- **硬件器件：** TI DRV8313、INA240、TPS54302，雅特力 AT32F426，纳芯微 MT6701 等以原厂数据手册与供货条款为准。
+本项目按内容类型分层授权，完整法律文本已随仓库提供；各许可证只覆盖项目作者拥有的原创部分，不覆盖第三方作品。
+
+| 内容 | 许可证 | 法律文本 |
+| --- | --- | --- |
+| 原创固件、脚本与工具 | **Apache License 2.0**（`Apache-2.0`） | [LICENSE](LICENSE) |
+| 原创硬件设计：原理图、PCB、Gerber、BOM、结构文件 | **CERN-OHL-S-2.0**（强互惠开源硬件许可） | [1.Hardware/LICENSE](1.Hardware/LICENSE) |
+| 原创文档、README、架构图与图片 | **Creative Commons Attribution 4.0 International**（`CC-BY-4.0`） | [4.Docs/LICENSE](4.Docs/LICENSE) |
+
+- 版权与覆盖范围声明见 [NOTICE](NOTICE)。重新分发时请保留 `LICENSE`、`NOTICE`、`1.Hardware/LICENSE`、`4.Docs/LICENSE` 及源文件中的版权声明。
+- **AT32 外设库 / CMSIS / FreeRTOS：** 保留各自原始版权与许可；FreeRTOS Kernel V10.4.3 为 MIT，Artery BSP 使用其文件头所列原厂条款。
+- **SguanFOC 参考库：** `sugan/` 是第三方参考算法集合，**未参与 Keil 当前构建**，保留原作者版权声明；上游项目的许可信息和来源见 [third_party/NOTICE.md](third_party/NOTICE.md)。
+- **硬件器件：** TI DRV8313、INA240、TPS54302，雅特力 AT32F426，纳芯微 MT6701 等仅作型号识别，数据手册、参考设计与商标归各自权利人所有。
 
 ## 11. 参考资料
 
