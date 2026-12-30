@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AT32F426CBT7 芯片开发资源报告</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --border: #e3e6ea;
+    --border-strong: #d0d5db;
+    --text: #1f2328;
+    --text-muted: #656d76;
+    --head-bg: #f2f4f6;
+    --accent: #2f6feb;
+    --req-bg: #fdecea;
+    --req-fg: #a0332b;
+    --rec-bg: #e8f0fe;
+    --rec-fg: #1f4fa8;
+    --opt-bg: #f0f1f3;
+    --opt-fg: #57606a;
+    --warn-bg: #fff8e1;
+    --warn-border: #e8d48a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+                 "Microsoft YaHei", "PingFang SC", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  header.page {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  header.page h1 {
+    font-size: 21px;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  header.page .sub {
+    color: var(--text-muted);
+    font-size: 12.5px;
+  }
+  header.page .meta {
+    text-align: right;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  h2 {
+    font-size: 15.5px;
+    margin: 34px 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  section > p.note {
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin: 6px 0 10px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .card .k {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .card .v {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .card .d {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--head-bg);
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafbfc; }
+  td a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  td a:hover { text-decoration: underline; }
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .b-req { background: var(--req-bg); color: var(--req-fg); }
+  .b-rec { background: var(--rec-bg); color: var(--rec-fg); }
+  .b-opt { background: var(--opt-bg); color: var(--opt-fg); }
+  .callout {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+  }
+  .callout ul { margin: 6px 0 0; padding-left: 20px; }
+  .callout li { margin-bottom: 5px; }
+  .evidence {
+    background: #f2f3f5;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #3d444d;
+  }
+  .evidence ul { margin: 6px 0 0; padding-left: 20px; }
+  .evidence li { margin-bottom: 4px; }
+  code {
+    background: #eceef1;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  ol.min, ul.plain { padding-left: 20px; margin: 8px 0 0; }
+  ol.min li, ul.plain li { margin-bottom: 5px; }
+  footer {
+    margin-top: 40px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  @media print {
+    body { background: #fff; }
+    .wrap { padding: 0; max-width: none; }
+    table, .card, .callout, .evidence { break-inside: avoid; }
+    td a { color: #000; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <div>
+    <h1>AT32F426CBT7 芯片开发资源报告</h1>
+    <div class="sub">雅特力科技 · AT32F426 系列（超值型 Cortex-M4F）</div>
+  </div>
+  <div class="meta">
+    生成日期：2026-10-09<br>
+    选源策略：官方主站优先（中文站 → 官方下载站 → 官方代码托管）
+  </div>
+</header>
+
+<section>
+  <h2>芯片识别</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="k">厂商 / 系列</div>
+      <div class="v">雅特力科技 Artery</div>
+      <div class="d">AT32F426 系列，超值型 Value-line；国内厂商，中文站优先</div>
+    </div>
+    <div class="card">
+      <div class="k">内核 / 主频</div>
+      <div class="v">Cortex-M4F @ 180 MHz</div>
+      <div class="d">含单精度 FPU 与 DSP 指令；工业级 -40 ~ +105 °C</div>
+    </div>
+    <div class="card">
+      <div class="k">存储（本型号）</div>
+      <div class="v">128 KB Flash / 20 KB SRAM</div>
+      <div class="d">1 KB OTP；28 KB 启动程序区可改配为用户代码/数据</div>
+    </div>
+    <div class="card">
+      <div class="k">关键外设</div>
+      <div class="v">CAN-FD · 2.5 Msps ADC</div>
+      <div class="d">1×16bit 8ch 高级定时器（4 对互补 PWM+死区+刹车）、2×USART、2×I²C、2×SPI/I²S、1×CMP、sLib</div>
+    </div>
+  </div>
+  <p class="note">
+    <strong>输入解析与假设：</strong>输入为芯片型号（非开发板名称）。
+    <code>AT32F426CBT7</code> 经 AT32F422/426 数据手册选型表确认为 <strong>128 KB Flash</strong> 型号；
+    该系列提供 LQFP48 / QFN48 / LQFP32 / QFN32 / QFN28 / TSSOP20 封装，
+    <strong>具体封装与温度等级位请在数据手册选型表中按完整订货号核对</strong>。
+  </p>
+  <p class="note">
+    <strong>家族级 vs 型号级：</strong>数据手册、参考手册、勘误表均为
+    <strong>AT32F422 / AT32F426 家族级</strong>文档，非 CBT7 专属。两者差异需注意：
+    F422 为 CAN，<strong>F426 为 CAN-FD</strong>；文档中同时覆盖两个系列。
+  </p>
+</section>
+
+<section>
+  <h2>硬件开发资料</h2>
+  <p class="note">用于原理图设计、封装选型、最小系统与开发板评估。芯片级文档均来自雅特力官方下载站。</p>
+  <table>
+    <thead>
+      <tr><th>优先级</th><th>类别</th><th>资料</th><th>来源</th><th>链接</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>产品页</td>
+        <td>AT32F426 系列产品页（简体中文）</td>
+        <td>雅特力官网</td>
+        <td><a href="https://www.arterychip.com/cn/product/AT32F426.jsp">arterychip.com/cn/product/AT32F426.jsp</a></td>
+        <td>系列级；规格、外设、封装总览。另有 <a href="https://www.arterychip.com/en/product/AT32F426.jsp">英文版</a> 与 <a href="https://arterychip.com/tw/product/AT32F426.jsp">繁中版</a></td>
+      </tr>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>数据手册</td>
+        <td>DS_AT32F422_426_V2.00_ZH（中文）</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://atktwftp.arterychip.com/download/DS/DS_AT32F422_426_V2.00_ZH.pdf">DS_AT32F422_426_V2.00_ZH.pdf</a></td>
+        <td>家族级。含选型表、引脚定义、封装尺寸、电气特性、低功耗模式</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>数据手册</td>
+        <td>DS_AT32F422_426_V2.00_EN（英文）</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://atkap.arterytek.com/download/DS/DS_AT32F422_426_V2.00_EN.pdf">DS_AT32F422_426_V2.00_EN.pdf</a></td>
+        <td>与中文版同版本号，便于与英文应用笔记对照</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>勘误表</td>
+        <td>ES0017 AT32F422/426 Errata Sheet V2.0.0（中文）</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://atkap.arterytek.com/download/Errata/ES0017_AT32F422_426_Errata_Sheet_V2.0.0_ZH.pdf">ES0017_AT32F422_426_Errata_Sheet_V2.0.0_ZH.pdf</a></td>
+        <td>2025.05.07 首版。含 CRM/PWC 共 5 条已知限制，见"缺失或风险项"</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>迁移指南</td>
+        <td>MG0032 从 AT32F421 移植到 AT32F422_426 V2.0.0（中文）</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://atktwftp.arterychip.com/download/MG/MG0032_%E4%BB%8EAT32F421%E7%A7%BB%E6%A4%8D%E5%88%B0AT32F422_426_V2.0.0_ZH.pdf">MG0032_..._V2.0.0_ZH.pdf</a></td>
+        <td>含 Flash 访问保护、OTP/LOCK 行为、GPIO 上下拉、BOOT0(PF11/PB8)、NRST 与 PF2 复用等硬件注意点</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>迁移指南</td>
+        <td>MG0031 从 AT32F415 移植到 AT32F422_426 V2.0.0（中文）</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://atktwftp.arterychip.com/download/MG/MG0031_%E4%BB%8EAT32F415%E7%A7%BB%E6%A4%8D%E5%88%B0AT32F422_426_V2.0.0_ZH.pdf">MG0031_..._V2.0.0_ZH.pdf</a></td>
+        <td>含外设基址差异（GPIO 移至 AHB 等）；中文版另有 <a href="https://atktwftp.arterychip.com/download/MG/MG0031_migrating_from_AT32F415_to_AT32F422_426_V2.0.0_EN.pdf">英文版</a></td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>开发板</td>
+        <td>AT-START-F426（V1.0，2025.07.04）</td>
+        <td>雅特力官方开发工具页</td>
+        <td><a href="https://www.arterytek.com/cn/support/tools.jsp">www.arterytek.com/cn/support/tools.jsp</a></td>
+        <td>官方评估板，板载 AT-Link-EZ 调试器，Arduino Uno R3 扩展接口。原理图/用户手册在该页开发板条目"文档"栏内下载（无稳定直链）</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-opt">可选</span></td>
+        <td>电机开发板</td>
+        <td>UM0017 AT32 低压电机控制 EVB V2.1 用户手册</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://www.arterytek.com/download/Applications/MotorControl/EVB/UM0017_AT32_LV_Motor_Control_EVB_V21_User_Manual_V1.0.0_CH.pdf">UM0017_..._V1.0.0_CH.pdf</a></td>
+        <td>若使用官方 AT-MOTOR-EVB 电机板调试 FOC，需要此板级手册</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>软件开发资料</h2>
+  <p class="note">用于外设寄存器编程、SDK 集成、工程模板与调试元数据。BSP 无稳定独立下载页，官方主推工具内安装。</p>
+  <table>
+    <thead>
+      <tr><th>优先级</th><th>类别</th><th>资料</th><th>来源</th><th>链接</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>参考手册</td>
+        <td>RM_AT32F422_426_V2.00_ZH</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://atkap.arterytek.com/download/RM/RM_AT32F422_426_V2.00_ZH.pdf">RM_AT32F422_426_V2.00_ZH.pdf</a></td>
+        <td>家族级。时钟树、复位行为、外设寄存器映射与复位值、存储映射</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>SDK / BSP</td>
+        <td>AT32F422_426_Firmware_Library</td>
+        <td>雅特力官方 Gitee 组织</td>
+        <td><a href="https://gitee.com/artery-mcu">gitee.com/artery-mcu</a></td>
+        <td>官方仓库描述为 AT32F422/426 全外设驱动固件包。推荐经 AT32 WorkBench「固件包管理」或 AT32 IDE「资源升级」获取，避免第三方镜像</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>例程 / 模板</td>
+        <td>BSP 内 <code>project/.../examples</code> 与 <code>templates</code></td>
+        <td>随 BSP 固件包发布</td>
+        <td><a href="https://gitee.com/artery-mcu">gitee.com/artery-mcu</a></td>
+        <td>按外设分类，含 Keil / IAR / AT32 IDE 多工程模板。非独立下载项</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>SVD / 寄存器元数据</td>
+        <td>AT32F426xx_v2.svd</td>
+        <td>随 BSP / AT32 IDE 资源包</td>
+        <td><code>project/AT32_IDE/SVD/AT32F426xx_v2.svd</code></td>
+        <td>本仓库已存在该文件（约 607 KB），用于调试时外设寄存器视图。官方检索未单列，属 BSP 附带项</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>图形化配置</td>
+        <td>AT32 WorkBench（含用户手册 UM_AT32_Work_Bench）</td>
+        <td>雅特力官网工具页</td>
+        <td><a href="https://www.arterychip.com/download/TOOL/UM_AT32_Work_Bench_ZH.pdf">UM_AT32_Work_Bench_ZH.pdf</a></td>
+        <td>生成本工程中 <code>wk_*.c</code> / <code>at32f422_426_wk_config.c</code> 这类初始化代码的官方工具</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>包管理说明</td>
+        <td>WK0002 AT32 WorkBench Package Manager V2.0.0</td>
+        <td>雅特力官网</td>
+        <td><a href="https://www.arterychip.com/download/AT32%20Workbench/User%20Guide/WK0002_AT32_WorkBench_Package_Manager_V2.0.0_EN.pdf">WK0002_..._V2.0.0_EN.pdf</a></td>
+        <td>说明如何安装/删除 BSP 固件包（安装后形如 <code>WK_AT32Fxxx</code> 目录）</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>应用笔记</td>
+        <td>AN0257 AT32F422_426 Security Library（sLib）</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://atkap.arterytek.com/download/APNOTE/AN0257_AT32F422_426_Security_Library_Application_Note_V2.0.0_EN.pdf">AN0257_..._V2.0.0_EN.pdf</a></td>
+        <td>程序区密码保护，量产防抄板用</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>应用笔记（电机）</td>
+        <td>AN0064 AT32 Motor Control Library 用户指南 V2.1.4（中文）</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://www.arterytek.com/download/Applications/MotorControl/BSP/AN0064_AT32_Motor_Control_Library_User_Guide_V2.1.4_ZH.pdf">AN0064_..._V2.1.4_ZH.pdf</a></td>
+        <td><strong>与本项目 FOC 直接相关</strong>：FOC + SVPWM、单/双/三电阻电流采样与重构、电流 PI 自整定、覆盖 AT32F422/426</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>应用笔记（电机）</td>
+        <td>AN0217 增量编码器 / AN0196 磁编码器 FOC 快速入门</td>
+        <td>雅特力官网</td>
+        <td><a href="https://www.arterychip.com/download/Applications/MotorControl/AN0217_AT32_PMSM_FOC_Incremental_Encoder_Quick_Start_Guide_CH_V2.1.0.pdf">AN0217（增量编码器）</a><br><a href="https://www.arterytek.com/download/Applications/MotorControl/AN0196_AT32_PMSM_FOC_Magnetic_Encoder_Quick_Start_Guide_V2.0.0_CH.pdf">AN0196（磁编码器）</a></td>
+        <td>本项目用磁编码器（MT6701）与增量编码器思路，这两篇最贴切。另有 <a href="https://www.arterychip.com/download/Applications/MotorControl/AN0218_AT32_PMSM_FOC_Hall_Quick_Start_Guide_CH_V2.1.0.pdf">AN0218（霍尔）</a>、<a href="https://www.arterytek.com/download/Applications/MotorControl/AN0220_AT32_PMSM_FOC_Sensorless_Quick_Start_Guide_V2.1.2_ZH.pdf">AN0220（无感）</a></td>
+      </tr>
+      <tr>
+        <td><span class="badge b-opt">可选</span></td>
+        <td>中间件 / 第三方</td>
+        <td>ArteryTek 官方 GitHub 组织</td>
+        <td>官方 GitHub</td>
+        <td><a href="https://github.com/ArteryTek">github.com/ArteryTek</a></td>
+        <td>目前确认含 AT32 适配 TinyUSB 等仓库；通用外设例程仍以官网 BSP 为主分发渠道</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>烧录编程 / 量产测试资料</h2>
+  <p class="note">用于编译、下载、调试、批量烧录与量产保护。</p>
+  <table>
+    <thead>
+      <tr><th>优先级</th><th>类别</th><th>资料</th><th>来源</th><th>链接</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>烧录 / 调试器</td>
+        <td>AT-Link Family（AT-Link-EZ / + / Pro / ISO+）</td>
+        <td>雅特力官方工具页</td>
+        <td><a href="https://www.arterytek.com/cn/support/tools.jsp">www.arterytek.com/cn/support/tools.jsp</a></td>
+        <td>AT-Link-EZ 已板载于 AT-START-F426，无需外购。支持仿真与在线/离线烧录</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>ISP 烧录</td>
+        <td>UM_ISP_Console_Programmer（命令行 ISP 手册）</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://www.arterytek.com/download/TOOL/UM_ISP_Console_Programmer_EN.pdf">UM_ISP_Console_Programmer_EN.pdf</a></td>
+        <td>串口/USB 方式下载；量产脚本化烧录的入口</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>ICP 烧录</td>
+        <td>Artery ICP Programmer + UM_ICP_Programmer</td>
+        <td>雅特力官方工具页</td>
+        <td><a href="https://www.arterytek.com/cn/support/tools.jsp">www.arterytek.com/cn/support/tools.jsp</a></td>
+        <td>图形化批量/离线烧录工具。用户手册在该页工具条目下载（无稳定直链）</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-req">必需</span></td>
+        <td>IDE</td>
+        <td>AT32 IDE + UM_AT32IDE_CH 用户手册</td>
+        <td>雅特力官方网站 / 工具页</td>
+        <td><a href="https://www.arterytek.com/download/TOOL/UM_AT32IDE_CH.pdf">UM_AT32IDE_CH.pdf</a></td>
+        <td>基于 Eclipse + GNU ARM 工具链 + OpenOCD，跨平台。本仓库 <code>project/AT32_IDE/</code> 即该 IDE 工程</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>Keil 支持</td>
+        <td>Artery AT32F422/426 Device Family Pack（DFP）</td>
+        <td>雅特力官网工具页 / Keil Pack Installer</td>
+        <td><a href="https://www.arterytek.com/cn/support/tools.jsp">www.arterytek.com/cn/support/tools.jsp</a></td>
+        <td><strong>精确 pack 文件名与下载条目未在官方页面确认</strong>，命名惯例为 <code>Artery.AT32Fxxx_DFP.x.x.x.pack</code>。本仓库 <code>project/MDK_V5/</code> 为 Keil 工程，需先装 DFP</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-opt">可选</span></td>
+        <td>第三方调试器</td>
+        <td>J-Link 驱动（v6.20c 及以上）</td>
+        <td>工具页说明</td>
+        <td><a href="https://www.arterytek.com/cn/support/tools.jsp">www.arterytek.com/cn/support/tools.jsp</a></td>
+        <td>使用 J-Link 需自行安装驱动；使用 AT-Link 免驱</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rec">推荐</span></td>
+        <td>读保护 / 加密</td>
+        <td>AN0257 sLib 安全库应用笔记</td>
+        <td>雅特力官方下载站</td>
+        <td><a href="https://atkap.arterytek.com/download/APNOTE/AN0257_AT32F422_426_Security_Library_Application_Note_V2.0.0_EN.pdf">AN0257_..._V2.0.0_EN.pdf</a></td>
+        <td>量产程序区密码保护；与读保护配置配合使用</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-opt">可选</span></td>
+        <td>量产测试 / 在线调参</td>
+        <td>AT32 Motor Monitor 上位机（AN0063 / AN0199 协议）</td>
+        <td>随电机控制库压缩包发布</td>
+        <td><a href="https://www.arterytek.com/download/Applications/MotorControl/BSP/AN0064_AT32_Motor_Control_Library_User_Guide_V2.1.4_ZH.pdf">见 AN0064 文档包</a></td>
+        <td>FOC 在线波形观察与参数整定上位机；AN0063 为软件说明，AN0199 为传输协议</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>最小下载集</h2>
+  <p class="note">从零开始把 AT32F426CBT7 跑起来所需的最少资料。</p>
+  <ol class="min">
+    <li>数据手册 <code>DS_AT32F422_426</code> —— 电气限制、引脚、封装、订货信息</li>
+    <li>参考手册 <code>RM_AT32F422_426</code> —— 外设寄存器与时钟树</li>
+    <li>勘误表 <code>ES0017</code> —— 开工前先扫一遍已知坑</li>
+    <li>BSP <code>AT32F422_426_Firmware_Library</code> —— 启动代码、外设驱动</li>
+    <li>BSP 内 <code>templates</code> 模板工程 —— 至少一个可编译运行的例程</li>
+    <li>AT-START-F426 原理图 / 用户手册 —— 最小系统与板级参考</li>
+    <li>AT32 WorkBench（生成初始化代码）+ AT32 IDE 或 Keil DFP（编译下载）</li>
+  </ol>
+</section>
+
+<section>
+  <h2>推荐阅读顺序</h2>
+  <p class="note">按"先确认硬件边界，再动手写代码"的顺序，避免在错误前提上返工。</p>
+  <ol class="min">
+    <li><strong>产品页</strong> —— 确认系列定位与封装选项</li>
+    <li><strong>数据手册选型表</strong> —— 核对 <code>AT32F426CBT7</code> 的 Flash / 封装 / 温度等级</li>
+    <li><strong>ES0017 勘误表</strong> —— 先看是否命中你的用法（PLL 倍频、PVM、Deepsleep 唤醒）</li>
+    <li><strong>参考手册相关章节</strong> —— 按你的实际外设顺序读：<code>CRM</code>（时钟）→ <code>GPIO</code> → <code>TMR1</code>（高级定时器/PWM）→ <code>ADC</code> → <code>USART</code></li>
+    <li><strong>BSP templates + examples</strong> —— 对照本仓库现有 <code>wk_*.c</code> 初始化代码，确认哪些是工具生成、哪些是自己改的</li>
+    <li><strong>MG0032 / MG0031</strong> —— 仅当你从 AT32F421 或 AT32F415 迁移时读</li>
+    <li><strong>AN0064 + AN0196/AN0217</strong> —— 电机控制库与编码器 FOC 入门，对照你手写的 FOC 实现</li>
+  </ol>
+</section>
+
+<section>
+  <h2>缺失或风险项</h2>
+  <div class="callout">
+    <ul>
+      <li>
+        <strong>Keil DFP pack 精确文件名未确认。</strong>官方页面未列出 <code>AT32F422_426</code> 专属 pack 的下载条目，
+        检索中出现的均为命名惯例与其他系列实例。请在 Keil Pack Installer 中按 "Artery" 厂商筛选，或在官网工具页核对。
+      </li>
+      <li>
+        <strong>AT-START-F426 原理图 / 用户手册无稳定直链。</strong>仅能从开发工具页的板级条目"文档"栏下载；
+        检索未命中单独 PDF 路径。
+      </li>
+      <li>
+        <strong>CAD 文件 / 3D 模型 / 独立引脚复用表</strong>未在官方检索中找到独立文档，
+        相关内容通常已包含在数据手册中。
+      </li>
+      <li>
+        <strong>BSP 无稳定独立下载页。</strong>官方主推 AT32 WorkBench「固件包管理」与 AT32 IDE「资源升级」。
+        请勿依赖网盘或第三方镜像获取 BSP。
+      </li>
+      <li>
+        <strong>第三方转载站点已出现在检索结果中</strong>（gitcode 镜像、CSDN、icpdf、代理商 sekorm 等）。
+        这些仅作备用，不得作为首选证据源。
+      </li>
+      <li>
+        <strong>ES0017 为 2025.05.07 首版</strong>，后续可能有修订，使用前请确认版本。
+      </li>
+      <li>
+        <strong>文档为家族级。</strong>AT32F422 与 AT32F426 外设存在差异（CAN vs CAN-FD），
+        阅读寄存器章节时勿跨型号套用。
+      </li>
+      <li>
+        <strong>器件生命周期信息未获取。</strong>产品页未见 NRND / EOL 标注；
+        如需量产，建议向代理商确认供货状态。
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>检索证据</h2>
+  <div class="evidence">
+    <ul>
+      <li><strong>检索日期：</strong>2026-10-09；检索方式：官方优先，按"产品页 / 文档 / SDK 工具"三组查询起步，仅对缺项做定向补充。</li>
+      <li><strong>命中的官方域名：</strong>
+        <code>arterytek.com</code>（官方中文主站及下载站）、
+        <code>arterychip.com</code>（官方国际/繁中站）、
+        <code>atkap.arterytek.com</code> 与 <code>atktwftp.arterychip.com</code>（官方下载镜像，
+        命中的 PDF 链接均带 jsessionid，直链可能失效，建议从官网入口进入）、
+        <code>gitee.com/artery-mcu</code>（官方代码托管）、
+        <code>github.com/ArteryTek</code>（官方 GitHub 组织）。
+      </li>
+      <li><strong>官方页面确认结果：</strong>
+        产品页列出 AT-START-F426（支持 AT32F426，V1.0，2025.07.04）；
+        勘误表 ES0017 V2.0.0 确认为 2025.05.07 首版，含 CRM 2 条 + PWC 3 条；
+        Gitee 官方组织下存在仓库 <code>AT32F422_426_Firmware_Library</code>。
+      </li>
+      <li><strong>本地交叉验证（本仓库）：</strong>
+        <code>project/AT32_IDE/SVD/AT32F426xx_v2.svd</code>（607 KB）证明 SVD 随 AT32 IDE 资源包发布；
+        <code>project/AT32_IDE/ldscripts/AT32F426xB_FLASH.ld</code> 与
+        <code>project/MDK_V5/startup_at32f422_426.s</code> 证明启动文件与链接脚本随 BSP/工程模板发布。
+        注：<code>project/AT32_IDE/firmware/</code> 与 <code>project/AT32_IDE/user/</code> 当前为空目录，
+        AT32 IDE 工程未实际填充。
+      </li>
+      <li><strong>未命中项（如实记录，未编造替代链接）：</strong>
+        AT32F422/426 独立 Keil DFP 下载条目、AT-START-F426 原理图直链、
+        SVD/CMSIS 的官方独立文档页、CAD/3D 模型页。
+      </li>
+      <li><strong>参考的第三方来源（仅作旁证，已标注）：</strong>
+        世强 sekorm（代理商文档页）、icpdf（SC0160 IEC 60730 示例收录页）、
+        gitcode 镜像仓库、CSDN 博客。这些来源不作为本报告任何链接的首选依据。
+      </li>
+      <li><strong>未执行的检查：</strong>未对上述 PDF 做批量下载/HEAD 校验（按 skill 约定保持轻量工作流）。
+        若需确认直链有效性，建议从官网入口页面点击进入。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  报告由 chip-resource-finder 生成 · 资料链接来自雅特力科技官方域名及官方代码托管 · 未验证项已在"缺失或风险项"中明确标注
+</footer>
+
+</div>
+</body>
+</html>

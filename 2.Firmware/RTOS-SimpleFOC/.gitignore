@@ -1,0 +1,36 @@
+# ===== 编译产物 / 生成文件 =====
+
+# Keil MDK 编译输出
+project/MDK_V5/objects/
+project/MDK_V5/listings/
+
+# AT32 IDE (Eclipse) 编译输出
+project/AT32_IDE/Debug/
+
+# Eclipse 工作区元数据
+.metadata/
+
+# Keil / 构建日志
+*.log
+*.log.lock
+
+# Keil GUI 窗口布局
+*.uvguix.*
+
+# 链接 / 编译中间产物扩展名
+*.o
+*.d
+*.crf
+*.axf
+*.elf
+*.hex
+*.map
+*.lst
+*.lnp
+*.sct
+*.dep
+*.iex
+*.Bak
+
+# 本地工具配置（Claude Code 权限等）
+.claude/

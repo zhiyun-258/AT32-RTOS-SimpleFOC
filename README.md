@@ -17,7 +17,7 @@
 
 > **当前阶段：硬件样板已验证，固件完成底层与基础闭环联调，处于样板验证和工程优化阶段。**
 >
-> 已产出可制造的 Gerber / BOM / 贴片坐标与实物样机；固件已跑通 PWM、ADC、编码器、串口遥测和 FOC 控制链路。量化波形、保护状态机与 CAN 应用层按文末 Roadmap 推进。
+> 已产出可制造的 Gerber / BOM / 贴片坐标与实物样机；固件已跑通 PWM、ADC、串口遥测和 FOC 控制链路。**新增 SPI1/MT6701 SSI 编码器驱动已编译通过、待上电实机验证。** 量化波形、保护状态机与 CAN 应用层按文末 Roadmap 推进。
 
 > **命名说明：**仓库名沿用 `AT32-RTOS-SimpleFOC`。当前 Keil 工程**没有链接上游 SimpleFOC 库**；FOC 核心位于 `Motor/`，是对 Clarke/Park、SVPWM、PID 与参数辨识的工程内实现。`sugan/` 是未参与当前构建的第三方 FOC 参考库，来源与许可证需单独确认。
 
@@ -28,7 +28,7 @@
 - **完整可制造的 4 层硬件。** 不是只停留在原理图：Gerber 含 Top / Inner1 / Inner2 / Bottom 四层、阻焊、钢网、丝印、外形与钻孔文件，配套 BOM 与 Pick-and-Place 坐标，可走标准打样/SMT 流程。
 - **高集成度驱动链路。** 输入经 `AO4485` 防反接后送入 `DRV8313PWPR` 集成三相半桥驱动；`TPS54302` 产生 5 V，`XC6210B332MR` 再产生 3.3 V，母线配 6×22 µF/35 V 电容与多级去耦。
 - **双相在线电流采样。** `R15/R16 = 0.01 Ω` 分流电阻位于相线，两只 `INA240A2PWR`（增强 PWM 抑制、双向电流检测）分别采样 U/V 相，第三相由 `Ic = −(Ia + Ib)` 重构。
-- **板载磁编码器直接闭环。** `MT6701CT-STD-R` 与电机轴径向磁铁配合，AB 正交信号进入 `TMR3` 硬件编码器模式；固件包含上电零偏对齐与 `ServoPLL` 转速估计。
+- **板载磁编码器直接闭环。** `MT6701CT-STD-R` 的 `MODE` 上拉为高，按 SSI（只读、SPI 兼容）模式接线：`CSN→PA15`、`CLK→PB3`、`DO→PB4`。新增 `SPI1` 模式下 2、5.625 MHz 的 24-bit 读取，校验 6-bit CRC，解析 14-bit 绝对角度与 4-bit 磁状态；固件保留上电零偏对齐与 `ServoPLL` 转速估计。
 - **真实时分层，而不是“RTOS 跑个闪灯”。** 20 kHz FOC 电流环由定时器触发 ADC 后在 `ADC1_CMP_IRQHandler` 内执行；速度环 1 kHz、位置环 100 Hz 在控制路径中分频；FreeRTOS 负责串口命令、VOFA 遥测、按键、看门狗等异步服务。
 - **工程化调试能力。** 二进制串口命令表支持模式切换、目标给定、开环 I/F 与电机参数辨识；ADC ISR 用 PA4 输出调试脉冲，便于示波器量测执行时间；USART1 使用 DMA + 队列收发，当前配置为 2 Mbaud，可用于上传 VOFA JustFloat 波形。
 
@@ -54,7 +54,7 @@
              ├── OUT2 / V ──[R16 0.01Ω]── V_SENSE ── INA240A2 → ADC1_IN2
              └── OUT3 / W ───────────────────────────────────────► 4310 PMSM / BLDC
 
-     MT6701 磁编码器 A/B ──► TMR3_CH1/2（PB4/PB5）
+     MT6701 SSI：CSN→PA15　CLK→PB3　DO→PB4（SPI1，只读，24-bit + CRC6）
      AT32F426CBT7：USART1（PB6/PB7）｜CAN1（PA11/PA12）｜SWD（PA13/PA14）
 ```
 
@@ -94,7 +94,7 @@ FreeRTOS（配置 tick = 1 kHz）
 | 速度环 | **1 kHz**（20 个电流环周期执行一次） | `Motor.c` |
 | 位置环 | **100 Hz**（200 个电流环周期执行一次） | `Motor.c` |
 | FreeRTOS | Kernel V10.4.3；`configTICK_RATE_HZ = 1000`；16 个优先级；堆 8192 B | `FreeRTOSConfig.h` |
-| 编码器 | MT6701 装在电机轴端；TMR3 编码器模式；软件计数周期 4096 | `my_mt6701.c`、`wk_tmr.c` |
+| 编码器 | MT6701 装在电机轴端；SSI over SPI1（CPOL=1/CPHA=0，5.625 MHz）；14-bit 角度，24-bit 帧，CRC-6 | `my_mt6701.c`、`my_spi.c`、`wk_spi.c` |
 | 速度环输出 / 电流给定限幅 | `MAX_PHASE_CURRENT = 1.0 A`；速度指令限幅 `±30 rad/s` | `Motor.c` |
 | 母线电压 | 固件常量 `Vdc = 12 V`；当前样机按 12 V 母线记录 | `Motor.c` |
 | USART1 | **2,000,000 bps，8N1**，RX/TX DMA，空闲中断收帧 | `wk_usart.c` |
@@ -121,7 +121,7 @@ FreeRTOS（配置 tick = 1 kHz）
 | 三相驱动 | `DRV8313PWPR`，3 路 PWM 输入，集成三个半桥与 N-MOSFET | 功率级核心；峰值/持续电流取决于芯片能力与板级散热，实际板载能力 `【待实测】` |
 | 相电流采样 | `R15/R16 = 10 mΩ`（1206）+ `INA240A2PWR` ×2 + 输出 RC 滤波 | 在线采 U/V 两相；第三相通过基尔霍夫电流定律重构 |
 | 母线监测 | `R18 = 100 kΩ`、`R19 = 10 kΩ` 分压至 `ADC1_IN3`，`C35 = 100 nF` | 硬件分压已设计；当前固件尚未读取，使用 `Vdc=12` 常量 |
-| 位置反馈 | `MT6701CT-STD-R`，3.3 V 供电，AB 正交输出 | 与电机同轴径向磁铁构成闭环；上电自动求角度零偏 |
+| 位置反馈 | `MT6701CT-STD-R`，3.3 V 供电；`MODE` 接高电平选择 SSI，`Z/CSN→PA15`、`B/CLK→PB3`、`A/DO→PB4` | 与电机同轴径向磁铁构成闭环；上电自动求角度零偏；第三脚 `OUT` 与 `PUSH` 悬空 |
 | CAN | `TJA1050T-JSM` + `R17 = 120 Ω` 终端 + C24/C25 30 pF 滤波 | CAN 物理层；CAN1 已初始化，应用层协议待实现 |
 | 调试/升级 | 4-pin SWD/AT-Link 接口（ESD 保护）；USART1；BOOT、RESET、USR 按键 | 下载调试、2 Mbaud 串口控制与 VOFA 波形 |
 | 状态指示 | LED（PA7 用户 LED，另有电源/状态灯） | 固件心跳、电源与调试指示 |
@@ -133,13 +133,14 @@ FreeRTOS（配置 tick = 1 kHz）
 
 | 文件 | 内容 |
 | --- | --- |
+| [ProPrj_4310无刷电机驱动板_2026-12-30.epro](1.Hardware/AT32-RTOS-SimpleFOC-Lite/ProPrj_4310无刷电机驱动板_2026-12-30.epro) | 嘉立创 EDA 可编辑工程（原理图、PCB、符号、封装、铺铜等）；可直接导入嘉立创 EDA 修改设计 |
 | [Gerber_PCB1_2026-12-30.zip](1.Hardware/AT32-RTOS-SimpleFOC-Lite/Gerber_PCB1_2026-12-30.zip) | 四层 Gerber、阻焊/钢网/丝印、板框、钻孔、飞针测试 JSON |
 | [BOM_Board1_PCB1_2026-12-30.xlsx](1.Hardware/AT32-RTOS-SimpleFOC-Lite/BOM_Board1_PCB1_2026-12-30.xlsx) | 50 项物料，含位号、封装、型号、制造商、LCSC 料号 |
 | [PickAndPlace_PCB1_2026_12_30.xlsx](1.Hardware/AT32-RTOS-SimpleFOC-Lite/PickAndPlace_PCB1_2026_12_30.xlsx) | 贴片坐标、层、旋转角、封装 |
 | [4.Docs/1.Images](4.Docs/1.Images) | PCB 渲染、原理图总览、WorkBench 配置、样机和测试照片 |
 
 - Gerber 内层文件 `Gerber_InnerLayer1.G1` / `Gerber_InnerLayer2.G2` 可确认四层结构；`FlyingProbeTesting.json` 可用于飞针测试。
-- **尚待补充**：嘉立创 EDA 源工程（`.epro`）、可检索的原理图 PDF、板框尺寸/孔位/叠层说明、接线图；当前仅提供截图与生产文件，不能满足“改板再发布”的完整源文件要求。
+- 嘉立创 EDA 源工程 `.epro` 已随仓库提供，可用于改板、重铺铜和重新导出生产文件；其他仍待补充的工程文件为可检索的原理图 PDF、板框尺寸/孔位/叠层说明、接线图与 DRC/DFM 报告。
 
 ### 3.3 硬件设计关注点
 
@@ -160,7 +161,9 @@ FreeRTOS（配置 tick = 1 kHz）
 | `project/src/at32f422_426_int.c` | ADC / TMR4 / USART / DMA 等中断入口；FOC 调试脉冲 | 已编译 |
 | `project/src/wk_*.c`、`BSP/Src/my_*.c` | AT32 WorkBench 生成初始化 + 应用外设驱动 | 已编译 |
 | `BSP/Src/my_adc.c` | 两相 ADC 读取、上电 1000 样本零偏、电流换算、5 点滑动平均、20 kHz FOC 调用、VOFA 通知 | 已编译 |
-| `BSP/Src/my_mt6701.c` | MT6701 → TMR3 计数 → 机械角/零偏、转速（保留 RPM 差分接口） | 已编译 |
+| `BSP/Src/my_spi.c` | SPI1 阻塞收发封装、TDBE/RDBF/BF 状态等待与有界超时 | 新增，已编译通过 |
+| `project/src/wk_spi.c` | WorkBench 风格 SPI1 初始化：主机、8-bit、MSB、软件 CS、模式 2、5.625 MHz | 已恢复并改写，已编译通过 |
+| `BSP/Src/my_mt6701.c` | MT6701 SSI 24-bit 读取、CRC-6、状态/错误计数、14-bit 角度与零偏、RPM 兼容接口 | 新增，已编译通过、待实机验证 |
 | `Motor/Src/FOC.c` | Clarke/Park、逆变换、SVPWM、dq 前馈解耦与统一电压矢量限幅 | 已编译 |
 | `Motor/Src/Motor.c` | 电机初始化、角度对齐、三环调度、模式分发、PID 初始化、开环 I/F | 已编译 |
 | `Motor/Src/pid.c` | 位置式/增量式 PID、输出/积分限幅、抗积分饱和、微分滤波 | 已编译 |
@@ -174,10 +177,12 @@ FreeRTOS（配置 tick = 1 kHz）
 ### 4.2 FOC 算法链路
 
 - **实时主链：** ADC 采样 → Clarke/Park → `Id/Iq` 双电流 PI → dq 前馈解耦/统一电压矢量限幅 → 逆 Park → SVPWM → TMR1 比较值。
+- **位置反馈链：** `GPIOA PA15` 拉低片选 → `SPI1` 发送 0xFF×3 读取 24-bit → `D[13:0]`、`Mg[3:0]`、`CRC[5:0]` → CRC-6 通过后更新 14-bit 原始角 → 减零偏换算为机械角。
 - **电流调理：** ADC 任务启动后先累计 1000 个样本求零偏，再进入 FOC 闭环；之后用 5 点滑动平均抑制采样噪声。ADC 为 12-bit、右对齐、采样时间 7.5 周期。
 - **dq 前馈：** `dq_feedforward_limit()` 加入交叉耦合与反电动势项，系数 `ff_gain = 1.0`；按 `0.95·Vdc/√3` 预留 5% 线性调制裕量并对 `vd/vq` 统一限幅。
 - **速度观测：** `ServoPLL` 以 1 kHz 调用，自然频率 80 Hz、阻尼 0.707，对编码器角度求速度；`TMR4` 中断负责更新。
 - **控制模式：** `MOTOR_MODE_TORQUE`（Iq 给定）、`MOTOR_MODE_VELOCITY`（速度+电流）、`MOTOR_MODE_POSITION`（位置+速度+电流）、`MOTOR_MODE_OPEN`（I/F 开环电角度斜坡 + 电流环）。
+- **编码器健壮性：** `mt6701_update()` 只接受 CRC 正确的帧；SPI 超时与 CRC 错误分别累计在 `mt6701_diagnostics_t`。上电 `mt6701_init()` 连续尝试 5 帧仍无有效数据时，不进入 `motor_init()`，PA7 LED 以约 100 ms 翻转提示检查编码器。
 - **状态机预留：** `Motor_State_t` 定义了 IDLE/ALIGN/READY/RUN/FAULT，但当前控制仍以 `enabled` 与模式分发为主，完整故障状态机仍属 Roadmap。
 
 ### 4.3 控制环默认参数
@@ -216,6 +221,7 @@ FreeRTOS（配置 tick = 1 kHz）
 AT32-RTOS-SimpleFOC/
 ├── 1.Hardware/
 │   └── AT32-RTOS-SimpleFOC-Lite/
+│       ├── ProPrj_4310无刷电机驱动板_2026-12-30.epro # 嘉立创 EDA 源工程
 │       ├── Gerber_PCB1_2026-12-30.zip            # 四层 Gerber + 钻孔/飞针文件
 │       ├── BOM_Board1_PCB1_2026-12-30.xlsx       # 物料清单
 │       └── PickAndPlace_PCB1_2026_12_30.xlsx     # SMT 坐标
@@ -232,15 +238,14 @@ AT32-RTOS-SimpleFOC/
 │   ├── middlewares/freertos/                     # FreeRTOS 10.4.3
 │   ├── sugan/                                    # 第三方 FOC 参考库（未编译）
 │   ├── AT32F426CBT7_WorkBench.ATWP               # AT32 WorkBench 工程配置
-│   ├── README.md / README.en.md                  # 固件说明（部分数据早于当前源码）
-│   └── .git/                                     # 嵌套 Git 仓库（勿在根仓库误删）
+│   └── README.md / README.en.md                  # 固件说明（英文版部分数据早于当前源码）
 ├── 4.Docs/1.Images/                              # PCB、原理图、WorkBench、样机照片
 ├── README.md
 └── .gitignore
 ```
 
-- 顶层 Git 仓库当前把 `2.Firmware/RTOS-SimpleFOC` 记录为嵌套仓库（gitlink），且尚无 `.gitmodules` 映射；在其他机器 clone 前请确认固件目录能随主仓库获取，或在发布前整合为单一仓库。
-- 顶层仓库尚无 `LICENSE`；嘉立创 EDA 源工程未入仓。两项均列入 Roadmap。
+- 硬件源工程已纳入 `1.Hardware`，固件与文档统一从根仓库获取；`README.en.md` 仍待同步到最新 SPI/参数。
+- 顶层仓库尚无 `LICENSE`；在许可证明确前不要假定已授予复制、修改或商用许可。
 - 工程命名中的 `2.` 与 `4.` 是现有目录结构，`3.` 未使用；如后续整理目录，请同步本 README 和固件工程引用。
 
 ---
@@ -264,11 +269,11 @@ AT32-RTOS-SimpleFOC/
 
 1. 打开 `2.Firmware/RTOS-SimpleFOC/project/MDK_V5/AT32F426CBT7_WorkBench.uvprojx`。
 2. 目标选择 `AT32F426CBT7`（LQFP48，IROM 0x08000000/0x20000，IRAM 0x20000000/0x5000）。
-3. 确认 `BSP`、`Motor`、`freertos`、`libraries`、`middlewares/freertos` 源码组齐全，尤其 `Motor/Src/motor_identify.c`；执行 Rebuild。
+3. 确认 `BSP`、`Motor`、`freertos`、`libraries`、`middlewares/freertos` 源码组齐全；尤其确认新增的 `BSP/Src/my_spi.c`、`project/src/wk_spi.c`、`libraries/drivers/src/at32f422_426_spi.c` 已加入工程，执行 Rebuild。
 4. SWD 连接目标，下载固件并复位。
 5. **上电前先固定电机并接好三相线与编码器磁铁**。当前固件在 RTOS 启动前就执行 `motor_angle_offest()`，会主动向三相施加对齐脉宽；无电机时不要直接给功率电源。
 
-> 当前驱动链使用 `DRV8313` 的 3×PWM 输入（PA8/PA9/PA10 → TIM1_CH1/2/3）。`wk_tmr.c` 生成的初始化还包含 PB13/14/15 互补通道与死区配置，ATWP 里又保留 SPI1 引脚标签；这是重构遗留。**不要直接用 WorkBench 重新生成覆盖工作代码**，应在清理引脚复用/定时器选项后再生成并做回归。当前源码中 `SPI` 未启用，`PB4/PB5` 由 `wk_tmr3_init()` 用作 MT6701 编码器 A/B 输入。
+> 当前驱动链使用 `DRV8313` 的 3×PWM 输入（PA8/PA9/PA10 → TMR1_CH1/2/3）。`wk_tmr.c` 仍保留 PB13/14/15 互补通道与死区初始化，ATWP 也仍把 TMR3 标为启用；这些是重构遗留。**当前源码已改用 SPI1 的 SSI 编码器路径，不再调用 `wk_tmr3_init()`**；不要直接用 WorkBench 重新生成覆盖 `wk_spi.c`、`wk_gpio.c` 和 `main.c`。重新生成前应先用逻辑分析仪/示波器确认 SPI 波形，并备份手工修改。
 
 ### 6.3 上电与串口连接
 
@@ -320,10 +325,10 @@ ser.write(frame(0x30, struct.pack("<f", 5.0)))          # 5 rad/s ≈ 47.7 rpm
 
 | 验证阶段 | 状态 | 已完成 / 已有记录 | 待补齐证据 |
 | --- | --- | --- | --- |
-| 原理图与 4 层 PCB | 已完成 | 模块化原理图截图、圆形四层 PCB 渲染、Gerber/BOM/CPL | 源工程、叠层/尺寸、DRC/DFM 报告 |
+| 原理图与 4 层 PCB | 已完成 | 嘉立创 EDA `.epro` 源工程、模块化原理图截图、圆形四层 PCB 渲染、Gerber/BOM/CPL | 叠层/尺寸说明、DRC/DFM 报告 |
 | 样板制造与上电 | 已完成 | 两块焊接样机与配套 4310 电机照片；通电测试台照片 | 单板编号、电源轨/温升原始记录 |
 | MCU 与 RTOS 底层 | 已完成 | WorkBench 外设初始化、FreeRTOS 10.4.3、DMA 串口、按键、看门狗 | 任务栈/堆/时基统计报告 |
-| 编码器与对齐 | 已完成 | MT6701 计数、零偏对齐、ServoPLL 速度估计 | 正反转/零偏重复性数据 |
+| 编码器与对齐 | SPI 驱动已接入 / 待实机验证 | 新增 SPI1 SSI 24-bit、CRC-6、状态/错误计数、启动有效性检查、上电零偏与 ServoPLL | 逻辑分析仪 SPI 波形、原始角/方向、CRC 错误计数、正反转/零偏重复性数据 |
 | FOC 电流/速度/位置环 | 基础闭环已调试 | 电流环、速度环、位置环、I/F 开环、力矩模式、VOFA 观测代码与联调记录 | 电流阶跃/速度阶跃/位置跟踪原始波形与指标表 |
 | 电机参数辨识 | 已实现并记录 | Rs/Ld/Lq/ψf 结果见 §4.4 | 原始串口日志、测试条件、误差分析 |
 | CAN / 保护 / 量产化 | 部分基础 / 规划中 | CAN 收发器硬件与 CAN1 初始化；DRV8313 硬件保护依赖芯片内部 | 应用层协议、故障注入、EMC/热测试、Bootloader |
@@ -336,16 +341,18 @@ ser.write(frame(0x30, struct.pack("<f", 5.0)))          # 5 rad/s ≈ 47.7 rpm
 
 ### P0 · 软硬件对账与可复现发布
 
+- [ ] **实机验证 MT6701 SSI（SPI1）驱动。** `my_spi.c` / `my_mt6701.c` / `wk_spi.c` 已加入 Keil 工程并通过交叉编译检查，但尚未上板：需用示波器/逻辑分析仪确认 `CSN` 低到首个时钟沿 ≥100 ns、SCK 空闲高且下降沿采样、5.625 MHz 下 24 bit 帧完整；再确认原始角方向、14-bit 分辨率、零偏重复性与 `mt6701_diagnostics_t` 中 CRC/传输错误为 0。若编码器读不到有效帧，启动逻辑会停在 LED 闪烁而不进入 FOC。
 - [ ] **冻结电流采样通道和增益。** 原理图标注 `U_SENSE → ADC1_IN1`、`V_SENSE → ADC1_IN2`；当前 `my_adc.c` 注入序列读取 `ADC_CHANNEL_0/1`。同时 BOM 的 `INA240A2` 标称增益为 **50 V/V**，代码公式目前按 **25 V/V** 计算。请以最新 PCB 网络表为准，用已知直流/交流电流或采样电阻压降标定后统一代码、原理图和文档；在此之前不要把电流读数当作计量级结果。
 - [ ] **把母线电压采样接入控制。** 已设计 `R18/R19 = 100 kΩ/10 kΩ` 分压到 `ADC1_IN3`；当前 `Vdc=12` 是常量。接入 ADC 后实现量程换算、滤波、欠压/过压检测，并把允许输入范围写入硬件规格。
 - [ ] **完善保护与恢复。** 用上 `Motor_State_t` 的状态/故障框架，接入软件过流、母线异常、驱动故障等判据，明确 PWM 安全关断、故障锁存与手动复位；如要板级过温保护，下一版硬件补 NTC 采样。
-- [ ] **整理发布工程。** 把固件以普通目录或正确配置的 submodule 纳入主仓库；补 `LICENSE`、嘉立创 EDA 源工程、原理图 PDF、板径/叠层/线宽/铜厚/接口定义，确保从干净 clone 到编译烧录可复现。
+- [ ] **整理发布工程。** 固件与嘉立创 EDA `.epro` 已纳入主仓库；仍需补 `LICENSE`、原理图 PDF、板径/叠层/线宽/铜厚/接口定义，确保从干净 clone 到编译烧录可复现。
 
 ### P1 · 量化验证与产品级完善
 
 - [ ] 建立 `docs/measurements.md` 与 `docs/test-report.md`：电流环阶跃（堵转）、速度/位置阶跃、负载扰动、参数辨识重复性、母线纹波、DRV8313/板温升；保存原始波形/CSV 和测试条件。
-- [ ] 把固件子 README 的过时项同步到当前源码：USART1 波特率由 115200 → 2,000,000；启动默认模式是 `MOTOR_MODE_NULL` 而非速度模式；更新前馈常量与 PID 值。
-- [ ] 清理 WorkBench 遗留：移除未用 SPI1 引脚标签与互补通道/死区的冲突配置；确认 PA0/PA1/PA2/PA3 与采样网络的最终映射，重新生成后做回归测试。
+- [ ] 同步 `README.en.md` 与当前源码：英文版仍保留旧的前馈参数（Ld/Lq/ψf）和接口说明，需补上 SPI1/SSI 编码器、2 Mbaud 串口、当前默认模式与 PID 值。
+- [ ] 同步 WorkBench 配置并清理遗留：ATWP 目前仍启用 TMR3，且 SPI1 的 CS/时钟设置与手写 `wk_spi.c` 不一致；应将 TMR3 停用、SPI1 设为 SSI 所需主机/模式 2/5.625 MHz/软件 CS，清理 PB13/14/15 互补通道与死区历史配置，再在备份后重新生成并回归验证，避免覆盖手工修改。
+- [ ] 确认 PA0/PA1/PA2/PA3 与采样网络的最终映射，并同步更新相关接口/参数文档。
 - [ ] 实现 CANopen/自定义 CAN 应用协议、参数掉电保存、诊断日志与 Bootloader；增加串口命令的长度/类型/范围校验与错误应答。
 - [ ] 硬件 V1.1：结合热/EMC/装配测试优化功率回路、测试点、连接器标识与保护；给出板级持续/峰值电流与输入电压额定值。
 

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?fileVersion 4.0.0?>
+<cproject storage_type_id="org.eclipse.cdt.core.XmlProjectDescriptionStorage">
+    <storageModule moduleId="org.eclipse.cdt.core.settings">
+        <cconfiguration id="ilg.gnuarmeclipse.managedbuild.cross.config.elf.debug.1157200458">
+            <storageModule moduleId="org.eclipse.cdt.core.settings" name="Debug" id="ilg.gnuarmeclipse.managedbuild.cross.config.elf.debug.1157200458" buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider">
+                <externalSettings/>
+                <extensions>
+                    <extension point="org.eclipse.cdt.core.BinaryParser" id="org.eclipse.cdt.core.ELF"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.GASErrorParser"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.GmakeErrorParser"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.GLDErrorParser"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.CWDLocator"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.GCCErrorParser"/>
+                </extensions>
+            </storageModule>
+            <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+                <configuration buildArtefactType="org.eclipse.cdt.build.core.buildArtefactType.exe" optionalBuildProperties="org.eclipse.cdt.docker.launcher.containerbuild.property.selectedvolumes=,org.eclipse.cdt.docker.launcher.containerbuild.property.volumes=" description="" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=org.eclipse.cdt.build.core.buildArtefactType.exe,org.eclipse.cdt.build.core.buildType=org.eclipse.cdt.build.core.buildType.debug" name="Debug" parent="ilg.gnuarmeclipse.managedbuild.cross.config.elf.debug" id="ilg.gnuarmeclipse.managedbuild.cross.config.elf.debug.1157200458" cleanCommand="${cross_rm} -rf" artifactName="${ProjName}">
+                    <folderInfo resourcePath="" name="/" id="ilg.gnuarmeclipse.managedbuild.cross.config.elf.debug.1157200458.">
+                        <toolChain superClass="ilg.gnuarmeclipse.managedbuild.cross.toolchain.elf.debug" name="Arm Cross GCC" id="ilg.gnuarmeclipse.managedbuild.cross.toolchain.elf.debug.594195710">
+                            <option value="true" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.createflash" name="Create flash image" id="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.createflash.1443522907" valueType="boolean"/>
+                            <option useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.createlisting" name="Create extended listing" id="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.createlisting.1428367903"/>
+                            <option value="true" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.printsize" name="Print size" id="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.printsize.422082307" valueType="boolean"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.level.none" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.level" name="Optimization Level" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.level.1729432441" valueType="enumerated"/>
+                            <option value="false" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.messagelength" name="Message length (-fmessage-length=0)" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.messagelength.1126177205" valueType="boolean"/>
+                            <option value="false" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.signedchar" name="'char' is signed (-fsigned-char)" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.signedchar.997766061" valueType="boolean"/>
+                            <option value="true" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.functionsections" name="Function sections (-ffunction-sections)" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.functionsections.206191377" valueType="boolean"/>
+                            <option value="false" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.datasections" name="Data sections (-fdata-sections)" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.datasections.2133982584" valueType="boolean"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.debugging.level.default" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.debugging.level" name="Debug level" id="ilg.gnuarmeclipse.managedbuild.cross.option.debugging.level.203352934" valueType="enumerated"/>
+                            <option useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.debugging.format" name="Debug format" id="ilg.gnuarmeclipse.managedbuild.cross.option.debugging.format.2032439437"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.mcpu.cortex-m4" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.family" name="Arm family (-mcpu)" id="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.family.630758222" valueType="enumerated"/>
+                            <option value="GNU Tools for ARM Embedded Processors" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.toolchain.name" id="ilg.gnuarmeclipse.managedbuild.cross.option.toolchain.name.1164980312" valueType="string"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.architecture.arm" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.architecture" name="Architecture" id="ilg.gnuarmeclipse.managedbuild.cross.option.architecture.63957107" valueType="enumerated"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.instructionset.thumb" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.instructionset" name="Instruction set" id="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.instructionset.836355297" valueType="enumerated"/>
+                            <option value="arm-none-eabi-" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.prefix" name="Prefix" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.prefix.1517948964" valueType="string"/>
+                            <option value="gcc" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.c" name="C compiler" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.c.199378827" valueType="string"/>
+                            <option value="g++" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.cpp" name="C++ compiler" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.cpp.2122746621" valueType="string"/>
+                            <option value="ar" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.ar" name="Archiver" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.ar.1420460601" valueType="string"/>
+                            <option value="objcopy" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.objcopy" name="Hex/Bin converter" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.objcopy.1546921128" valueType="string"/>
+                            <option value="objdump" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.objdump" name="Listing generator" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.objdump.1873818455" valueType="string"/>
+                            <option value="size" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.size" name="Size command" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.size.313665047" valueType="string"/>
+                            <option value="make" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.make" name="Build command" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.make.1298674267" valueType="string"/>
+                            <option value="rm" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.rm" name="Remove command" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.rm.231207969" valueType="string"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.fpu.abi.hard" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.fpu.abi" name="Float ABI" id="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.fpu.abi.1174100764" valueType="enumerated"/>
+                            <option value="1287942917" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.toolchain.id" id="ilg.gnuarmeclipse.managedbuild.cross.option.toolchain.id.1289307893" valueType="string"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.fpu.unit.fpv4spd16" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.fpu.unit" id="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.fpu.unit.986566346" valueType="enumerated"/>
+                            <targetPlatform osList="all" isAbstract="false" archList="all" superClass="ilg.gnuarmeclipse.managedbuild.cross.targetPlatform" id="ilg.gnuarmeclipse.managedbuild.cross.targetPlatform.1863875199" binaryParser="org.eclipse.cdt.core.ELF"/>
+                            <builder buildPath="${workspace_loc:/AT32F426CBT7_WorkBench}/Debug" managedBuildOn="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.builder" keepEnvironmentInBuildfile="false" name="Gnu Make Builder" id="ilg.gnuarmeclipse.managedbuild.cross.builder.2065580649"/>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.assembler" name="GNU Arm Cross Assembler" id="ilg.gnuarmeclipse.managedbuild.cross.tool.assembler.320583234">
+                                <option value="true" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.assembler.usepreprocessor" name="Use preprocessor" id="ilg.gnuarmeclipse.managedbuild.cross.option.assembler.usepreprocessor.1340317990" valueType="boolean"/>
+                                <inputType superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.assembler.input" id="ilg.gnuarmeclipse.managedbuild.cross.tool.assembler.input.1606142544"/>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler" name="GNU Arm Cross C Compiler" id="ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.588163162">
+                                <option IS_BUILTIN_EMPTY="false" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.include.paths" name="Include paths (-I)" IS_VALUE_EMPTY="false" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.include.paths.1805294276" valueType="includePath">
+                                    <listOptionValue value="&quot;../../../libraries/cmsis/cm4/device_support/&quot;" builtIn="false"/>
+                                    <listOptionValue value="&quot;../../../libraries/cmsis/cm4/core_support/&quot;" builtIn="false"/>
+                                    <listOptionValue value="&quot;../../../libraries/drivers/inc&quot;" builtIn="false"/>
+                                    <listOptionValue value="&quot;../../inc&quot;" builtIn="false"/>
+                                </option>
+                                <option IS_BUILTIN_EMPTY="false" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.defs" name="Defined symbols (-D)" IS_VALUE_EMPTY="false" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.defs.104214199" valueType="definedSymbols">
+                                    <listOptionValue value="AT_START_F426_V1" builtIn="false"/>
+                                    <listOptionValue value="AT32F426CBT7" builtIn="false"/>
+                                    <listOptionValue value="TRACE" builtIn="false"/>
+                                    <listOptionValue value="OS_USE_TRACE_SEMIHOSTING_DEBUG" builtIn="false"/>
+                                    <listOptionValue value="USE_STDPERIPH_DRIVER" builtIn="false"/>
+                                </option>
+                                <option value="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.std.c99" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.std" name="Language standard" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.std.1497143714" valueType="enumerated"/>
+                                <inputType superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.input" id="ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.input.287980677"/>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.cpp.compiler" name="GNU Arm Cross C++ Compiler" id="ilg.gnuarmeclipse.managedbuild.cross.tool.cpp.compiler.1453657848"/>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.c.linker" name="GNU Arm Cross C Linker" id="ilg.gnuarmeclipse.managedbuild.cross.tool.c.linker.1910805679">
+                                <option value="true" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.gcsections" name="Remove unused sections (-Xlinker --gc-sections)" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.gcsections.889766851" valueType="boolean"/>
+                                <option IS_BUILTIN_EMPTY="false" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.scriptfile" name="Script files (-T)" IS_VALUE_EMPTY="false" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.scriptfile.1261707675" valueType="stringList">
+                                    <listOptionValue value="&quot;${workspace_loc:/${ProjName}}/ldscripts/AT32F426xB_FLASH.ld&quot;" builtIn="false"/>
+                                </option>
+                                <option value="true" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.usenewlibnano" name="Use newlib-nano (--specs=nano.specs)" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.usenewlibnano.483890460" valueType="boolean"/>
+                                <option value="true" useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.usenewlibnosys" name="Do not use syscalls (--specs=nosys.specs)" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.usenewlibnosys.147838284" valueType="boolean"/>
+                                <inputType superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.c.linker.input" id="ilg.gnuarmeclipse.managedbuild.cross.tool.c.linker.input.196953861">
+                                    <additionalInput kind="additionalinputdependency" paths="$(USER_OBJS)"/>
+                                    <additionalInput kind="additionalinput" paths="$(LIBS)"/>
+                                </inputType>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.cpp.linker" name="GNU Arm Cross C++ Linker" id="ilg.gnuarmeclipse.managedbuild.cross.tool.cpp.linker.20874677">
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.gcsections" name="Remove unused sections (-Xlinker --gc-sections)" id="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.gcsections.1284184802" valueType="boolean"/>
+                                <option IS_BUILTIN_EMPTY="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.scriptfile" name="Script files (-T)" IS_VALUE_EMPTY="false" id="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.scriptfile.520222642" valueType="stringList">
+                                    <listOptionValue value="&quot;${workspace_loc:/${ProjName}}/ldscripts/AT32F421x8_FLASH.ld&quot;" builtIn="false"/>
+                                </option>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.usenewlibnano" name="Use newlib-nano (--specs=nano.specs)" id="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.usenewlibnano.1565353168" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.usenewlibnosys" name="Do not use syscalls (--specs=nosys.specs)" id="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.usenewlibnosys.1393504497" valueType="boolean"/>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.archiver" name="GNU Arm Cross Archiver" id="ilg.gnuarmeclipse.managedbuild.cross.tool.archiver.1665663878"/>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.createflash" name="GNU Arm Cross Create Flash Image" id="ilg.gnuarmeclipse.managedbuild.cross.tool.createflash.1250041461"/>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.createlisting" name="GNU Arm Cross Create Listing" id="ilg.gnuarmeclipse.managedbuild.cross.tool.createlisting.1060112333">
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.source" name="Display source (--source|-S)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.source.2007683261" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.allheaders" name="Display all headers (--all-headers|-x)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.allheaders.126692951" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.demangle" name="Demangle names (--demangle|-C)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.demangle.1113158843" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.linenumbers" name="Display line numbers (--line-numbers|-l)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.linenumbers.1915456889" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.wide" name="Wide lines (--wide|-w)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.wide.1066401745" valueType="boolean"/>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.printsize" name="GNU Arm Cross Print Size" id="ilg.gnuarmeclipse.managedbuild.cross.tool.printsize.1884684565">
+                                <option useByScannerDiscovery="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.printsize.format" name="Size format" id="ilg.gnuarmeclipse.managedbuild.cross.option.printsize.format.905517754"/>
+                            </tool>
+                        </toolChain>
+                    </folderInfo>
+                </configuration>
+            </storageModule>
+            <storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+        </cconfiguration>
+        <cconfiguration id="ilg.gnuarmeclipse.managedbuild.cross.config.elf.release.714834589">
+            <storageModule moduleId="org.eclipse.cdt.core.settings" name="Release" id="ilg.gnuarmeclipse.managedbuild.cross.config.elf.release.714834589" buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider">
+                <externalSettings/>
+                <extensions>
+                    <extension point="org.eclipse.cdt.core.BinaryParser" id="org.eclipse.cdt.core.ELF"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.GASErrorParser"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.GmakeErrorParser"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.GLDErrorParser"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.CWDLocator"/>
+                    <extension point="org.eclipse.cdt.core.ErrorParser" id="org.eclipse.cdt.core.GCCErrorParser"/>
+                </extensions>
+            </storageModule>
+            <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+                <configuration buildArtefactType="org.eclipse.cdt.build.core.buildArtefactType.exe" optionalBuildProperties="" description="" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=org.eclipse.cdt.build.core.buildArtefactType.exe,org.eclipse.cdt.build.core.buildType=org.eclipse.cdt.build.core.buildType.release" name="Release" parent="ilg.gnuarmeclipse.managedbuild.cross.config.elf.release" id="ilg.gnuarmeclipse.managedbuild.cross.config.elf.release.714834589" cleanCommand="${cross_rm} -rf" artifactName="${ProjName}">
+                    <folderInfo resourcePath="" name="/" id="ilg.gnuarmeclipse.managedbuild.cross.config.elf.release.714834589.">
+                        <toolChain superClass="ilg.gnuarmeclipse.managedbuild.cross.toolchain.elf.release" name="Arm Cross GCC" id="ilg.gnuarmeclipse.managedbuild.cross.toolchain.elf.release.1322379937">
+                            <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.createflash" name="Create flash image" id="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.createflash.961381703" valueType="boolean"/>
+                            <option superClass="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.createlisting" name="Create extended listing" id="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.createlisting.2122370765"/>
+                            <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.printsize" name="Print size" id="ilg.gnuarmeclipse.managedbuild.cross.option.addtools.printsize.1335885784" valueType="boolean"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.level.size" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.level" name="Optimization Level" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.level.1450846124" valueType="enumerated"/>
+                            <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.messagelength" name="Message length (-fmessage-length=0)" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.messagelength.239078427" valueType="boolean"/>
+                            <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.signedchar" name="'char' is signed (-fsigned-char)" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.signedchar.1855294505" valueType="boolean"/>
+                            <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.functionsections" name="Function sections (-ffunction-sections)" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.functionsections.444158561" valueType="boolean"/>
+                            <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.datasections" name="Data sections (-fdata-sections)" id="ilg.gnuarmeclipse.managedbuild.cross.option.optimization.datasections.1468353416" valueType="boolean"/>
+                            <option superClass="ilg.gnuarmeclipse.managedbuild.cross.option.debugging.level" name="Debug level" id="ilg.gnuarmeclipse.managedbuild.cross.option.debugging.level.130076767"/>
+                            <option superClass="ilg.gnuarmeclipse.managedbuild.cross.option.debugging.format" name="Debug format" id="ilg.gnuarmeclipse.managedbuild.cross.option.debugging.format.507158040"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.mcpu.cortex-m4" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.family" name="Arm family (-mcpu)" id="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.family.1461082535" valueType="enumerated"/>
+                            <option value="GNU Tools for ARM Embedded Processors" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.toolchain.name" id="ilg.gnuarmeclipse.managedbuild.cross.option.toolchain.name.894249728" valueType="string"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.architecture.arm" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.architecture" name="Architecture" id="ilg.gnuarmeclipse.managedbuild.cross.option.architecture.440883240" valueType="enumerated"/>
+                            <option value="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.instructionset.thumb" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.instructionset" name="Instruction set" id="ilg.gnuarmeclipse.managedbuild.cross.option.arm.target.instructionset.1140231118" valueType="enumerated"/>
+                            <option value="arm-none-eabi-" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.prefix" name="Prefix" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.prefix.254555443" valueType="string"/>
+                            <option value="gcc" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.c" name="C compiler" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.c.175320781" valueType="string"/>
+                            <option value="g++" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.cpp" name="C++ compiler" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.cpp.1001470042" valueType="string"/>
+                            <option value="ar" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.ar" name="Archiver" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.ar.161775660" valueType="string"/>
+                            <option value="objcopy" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.objcopy" name="Hex/Bin converter" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.objcopy.833071250" valueType="string"/>
+                            <option value="objdump" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.objdump" name="Listing generator" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.objdump.1225897413" valueType="string"/>
+                            <option value="size" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.size" name="Size command" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.size.637916746" valueType="string"/>
+                            <option value="make" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.make" name="Build command" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.make.1611259649" valueType="string"/>
+                            <option value="rm" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.command.rm" name="Remove command" id="ilg.gnuarmeclipse.managedbuild.cross.option.command.rm.634011148" valueType="string"/>
+                            <targetPlatform osList="all" isAbstract="false" archList="all" superClass="ilg.gnuarmeclipse.managedbuild.cross.targetPlatform" id="ilg.gnuarmeclipse.managedbuild.cross.targetPlatform.1268804794" binaryParser="org.eclipse.cdt.core.ELF"/>
+                            <builder buildPath="${workspace_loc:/AT32F426CBT7_WorkBench}/Release" managedBuildOn="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.builder" keepEnvironmentInBuildfile="false" name="Gnu Make Builder" id="ilg.gnuarmeclipse.managedbuild.cross.builder.746092922"/>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.assembler" name="GNU Arm Cross Assembler" id="ilg.gnuarmeclipse.managedbuild.cross.tool.assembler.587105302">
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.assembler.usepreprocessor" name="Use preprocessor" id="ilg.gnuarmeclipse.managedbuild.cross.option.assembler.usepreprocessor.1415979158" valueType="boolean"/>
+                                <inputType superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.assembler.input" id="ilg.gnuarmeclipse.managedbuild.cross.tool.assembler.input.1877217206"/>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler" name="GNU Arm Cross C Compiler" id="ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.1909739805">
+                                <option IS_BUILTIN_EMPTY="false" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.include.paths" name="Include paths (-I)" IS_VALUE_EMPTY="false" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.include.paths.983031542" valueType="includePath">
+                                    <listOptionValue value="&quot;../../../libraries/cmsis/cm4/device_support/&quot;" builtIn="false"/>
+                                    <listOptionValue value="&quot;../../../libraries/cmsis/cm4/core_support/&quot;" builtIn="false"/>
+                                    <listOptionValue value="&quot;../../../libraries/drivers/inc&quot;" builtIn="false"/>
+                                    <listOptionValue value="&quot;../../inc&quot;" builtIn="false"/>
+                                </option>
+                                <option IS_BUILTIN_EMPTY="false" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.defs" name="Defined symbols (-D)" IS_VALUE_EMPTY="false" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.defs.166308864" valueType="definedSymbols">
+                                    <listOptionValue value="AT_START_F421_V1" builtIn="false"/>
+                                    <listOptionValue value="AT32F421C8T7" builtIn="false"/>
+                                    <listOptionValue value="NDEBUG" builtIn="false"/>
+                                    <listOptionValue value="USE_STDPERIPH_DRIVER" builtIn="false"/>
+                                </option>
+                                <option value="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.std.c99" useByScannerDiscovery="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.std" name="Language standard" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.compiler.std.1272096494" valueType="enumerated"/>
+                                <inputType superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.input" id="ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.input.140795606"/>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.cpp.compiler" name="GNU Arm Cross C++ Compiler" id="ilg.gnuarmeclipse.managedbuild.cross.tool.cpp.compiler.1470491591"/>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.c.linker" name="GNU Arm Cross C Linker" id="ilg.gnuarmeclipse.managedbuild.cross.tool.c.linker.1206580189">
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.gcsections" name="Remove unused sections (-Xlinker --gc-sections)" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.gcsections.1746873931" valueType="boolean"/>
+                                <option IS_BUILTIN_EMPTY="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.scriptfile" name="Script files (-T)" IS_VALUE_EMPTY="false" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.scriptfile.1462925709" valueType="stringList">
+                                    <listOptionValue value="&quot;${workspace_loc:/${ProjName}}/ldscripts/AT32F421x8_FLASH.ld&quot;" builtIn="false"/>
+                                </option>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.usenewlibnano" name="Use newlib-nano (--specs=nano.specs)" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.usenewlibnano.980155258" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.usenewlibnosys" name="Do not use syscalls (--specs=nosys.specs)" id="ilg.gnuarmeclipse.managedbuild.cross.option.c.linker.usenewlibnosys.831645383" valueType="boolean"/>
+                                <inputType superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.c.linker.input" id="ilg.gnuarmeclipse.managedbuild.cross.tool.c.linker.input.11783022">
+                                    <additionalInput kind="additionalinputdependency" paths="$(USER_OBJS)"/>
+                                    <additionalInput kind="additionalinput" paths="$(LIBS)"/>
+                                </inputType>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.cpp.linker" name="GNU Arm Cross C++ Linker" id="ilg.gnuarmeclipse.managedbuild.cross.tool.cpp.linker.1446687165">
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.gcsections" name="Remove unused sections (-Xlinker --gc-sections)" id="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.gcsections.1417832944" valueType="boolean"/>
+                                <option IS_BUILTIN_EMPTY="false" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.scriptfile" name="Script files (-T)" IS_VALUE_EMPTY="false" id="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.scriptfile.1264028674" valueType="stringList">
+                                    <listOptionValue value="&quot;${workspace_loc:/${ProjName}}/ldscripts/AT32F421x8_FLASH.ld&quot;" builtIn="false"/>
+                                </option>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.usenewlibnano" name="Use newlib-nano (--specs=nano.specs)" id="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.usenewlibnano.1172522888" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.usenewlibnosys" name="Do not use syscalls (--specs=nosys.specs)" id="ilg.gnuarmeclipse.managedbuild.cross.option.cpp.linker.usenewlibnosys.1862243002" valueType="boolean"/>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.archiver" name="GNU Arm Cross Archiver" id="ilg.gnuarmeclipse.managedbuild.cross.tool.archiver.1880364235"/>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.createflash" name="GNU Arm Cross Create Flash Image" id="ilg.gnuarmeclipse.managedbuild.cross.tool.createflash.1176755866"/>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.createlisting" name="GNU Arm Cross Create Listing" id="ilg.gnuarmeclipse.managedbuild.cross.tool.createlisting.1230971573">
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.source" name="Display source (--source|-S)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.source.1611162807" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.allheaders" name="Display all headers (--all-headers|-x)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.allheaders.760395057" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.demangle" name="Demangle names (--demangle|-C)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.demangle.524461285" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.linenumbers" name="Display line numbers (--line-numbers|-l)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.linenumbers.1882410183" valueType="boolean"/>
+                                <option value="true" superClass="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.wide" name="Wide lines (--wide|-w)" id="ilg.gnuarmeclipse.managedbuild.cross.option.createlisting.wide.1293074983" valueType="boolean"/>
+                            </tool>
+                            <tool superClass="ilg.gnuarmeclipse.managedbuild.cross.tool.printsize" name="GNU Arm Cross Print Size" id="ilg.gnuarmeclipse.managedbuild.cross.tool.printsize.1329921248">
+                                <option superClass="ilg.gnuarmeclipse.managedbuild.cross.option.printsize.format" name="Size format" id="ilg.gnuarmeclipse.managedbuild.cross.option.printsize.format.266730328"/>
+                            </tool>
+                        </toolChain>
+                    </folderInfo>
+                </configuration>
+            </storageModule>
+            <storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+        </cconfiguration>
+    </storageModule>
+    <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <project name="Executable" id="AT32F426CBT7_WorkBench.ilg.gnuarmeclipse.managedbuild.cross.target.elf.1825904196" projectType="ilg.gnuarmeclipse.managedbuild.cross.target.elf"/>
+    </storageModule>
+    <storageModule moduleId="scannerConfiguration">
+        <autodiscovery enabled="true" selectedProfileId="" problemReportingEnabled="true"/>
+        <scannerConfigBuildInfo instanceId="ilg.gnuarmeclipse.managedbuild.cross.config.elf.debug.1157200458;ilg.gnuarmeclipse.managedbuild.cross.config.elf.debug.1157200458.;ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.588163162;ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.input.287980677">
+            <autodiscovery enabled="true" selectedProfileId="" problemReportingEnabled="true"/>
+        </scannerConfigBuildInfo>
+        <scannerConfigBuildInfo instanceId="ilg.gnuarmeclipse.managedbuild.cross.config.elf.release.714834589;ilg.gnuarmeclipse.managedbuild.cross.config.elf.release.714834589.;ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.1909739805;ilg.gnuarmeclipse.managedbuild.cross.tool.c.compiler.input.140795606">
+            <autodiscovery enabled="true" selectedProfileId="" problemReportingEnabled="true"/>
+        </scannerConfigBuildInfo>
+    </storageModule>
+    <storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
+    <storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
+    <storageModule moduleId="refreshScope" versionNumber="2">
+        <configuration configurationName="Debug">
+            <resource resourceType="PROJECT" workspacePath="/AT32F426CBT7_WorkBench"/>
+        </configuration>
+        <configuration configurationName="Release">
+            <resource resourceType="PROJECT" workspacePath="/AT32F426CBT7_WorkBench"/>
+        </configuration>
+    </storageModule>
+</cproject>
